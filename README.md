@@ -5,9 +5,9 @@ Team: **Ahmed Essam, Kirolos, Mina, Youssef**
 
 **Deadline: Saturday, 12 December 2026 @ 11:59 PM.** Submit through the course form.
 
-> **AI use:** allowed. The revised brief (sent 5 Dec 2026) no longer contains the "AI is strictly not allowed" line; see [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md).
+> See [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md).
 > Every line of code in `src/` and `shaders/` must be understood by the member who commits it.
-> AI assistants follow the guidelines in [`AGENTS.md`](AGENTS.md): explain and guide first, small explained changes.
+> AI assistants follow the guidelines in [`AGENTS.md`](AGENTS.md).
 
 ## What we are building
 
