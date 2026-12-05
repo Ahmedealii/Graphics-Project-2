@@ -1,0 +1,5 @@
+newmtl floor
+map_Kd floor.png
+
+newmtl wall
+map_Kd wall.png

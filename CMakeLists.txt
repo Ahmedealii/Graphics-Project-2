@@ -39,13 +39,19 @@ FetchContent_Declare(assimp
     GIT_TAG v5.4.3
     GIT_SHALLOW TRUE)
 
-FetchContent_MakeAvailable(glfw glm stb assimp)
+FetchContent_Declare(miniaudio
+    GIT_REPOSITORY https://github.com/mackron/miniaudio.git
+    GIT_TAG 0.11.21
+    GIT_SHALLOW TRUE
+    SOURCE_SUBDIR header-only)
+
+FetchContent_MakeAvailable(glfw glm stb assimp miniaudio)
 
 add_library(glad STATIC external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
 file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS src/*.cpp)
 add_executable(WorldNavigation ${GAME_SOURCES})
-target_include_directories(WorldNavigation PRIVATE src ${stb_SOURCE_DIR})
+target_include_directories(WorldNavigation PRIVATE src ${stb_SOURCE_DIR} ${miniaudio_SOURCE_DIR})
 target_link_libraries(WorldNavigation PRIVATE glad glfw glm::glm assimp)
 target_compile_definitions(WorldNavigation PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
