@@ -1,6 +1,6 @@
 # Assets and credits
 
-Every imported model, texture and sound must be listed here. No AI-generated assets (see `ACADEMIC_INTEGRITY.md`).
+Every imported model, texture and sound must be listed here. If any asset is AI-generated, say so in the Source column and check with the TA first (see `ACADEMIC_INTEGRITY.md`).
 Check that each model is **different** from every other one (no repeats within or between scenes).
 
 ## Models

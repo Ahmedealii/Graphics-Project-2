@@ -4,16 +4,19 @@ The goal of this file is simple: everything we submit is our own work, and each 
 
 ## The course rule
 
-The brief's Technical Constraints say **"AI is strictly not allowed."** For this team that means:
+The brief's Technical Constraints say **"AI is strictly not allowed."**
 
-- No code from ChatGPT, Claude, Copilot, Gemini, Cursor or any other AI tool, including autocomplete. **Turn off AI autocomplete (e.g. Copilot) in your IDE for this project.**
-- No AI to debug our code or to "explain what's wrong" with it.
-- No AI-generated models, textures, sounds or voiceover.
-- If one of us is unsure whether something counts, we ask the TA before doing it and write the answer in `REQUIREMENTS_CHECKLIST.md`.
+**Update (5 Dec 2026):** Ahmed asked the TA and the instructors, and they said the team may use AI for this project. **Get that approval in writing** (an email or a message from the TA, kept in the group chat or a screenshot), because the written brief still says the opposite, and an evaluator who didn't hear the conversation will go by the brief.
 
-`AGENTS.md` (and `CLAUDE.md`, `.github/copilot-instructions.md`) tell AI assistants to decline project work in this repo. That only helps if a tool reads it. The real safeguard is our agreement to not use AI here.
+How we use AI:
 
-> Note: the planning documents in `docs/` and this repo layout were drafted with an AI assistant before any code was written. They contain no code. If the team or a TA considers that a problem, rewrite them in our own words or ask the TA.
+- AI is a tutor and helper, not a replacement. **Whoever commits code must understand it and be able to explain it** without the AI.
+- Prefer asking the AI to explain and guide, then write the code yourself. Don't paste whole AI-generated systems you haven't read.
+- `AGENTS.md` (and `CLAUDE.md`, `.github/copilot-instructions.md`) tell AI assistants to work this way in this repo.
+- We don't hide AI use. If an evaluator asks, we say how we used it.
+- If something new comes up that may not be covered by the approval (for example AI-generated models, textures or voiceover), ask the TA first and write the answer in `REQUIREMENTS_CHECKLIST.md`.
+
+> Note: the planning documents in `docs/` and this repo layout were drafted with an AI assistant before any code was written.
 
 ## Other ways teams get flagged, and what we do about them
 

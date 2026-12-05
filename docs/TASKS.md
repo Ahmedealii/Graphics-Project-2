@@ -108,7 +108,7 @@ Order required by the brief: university name & logo → course name and semester
 | Mina | Narrate: aim of the game, lights and view buttons |
 | Youssef | Narrate: how to play, interactions, scene switching and horror mode |
 
-Use your own voices. Do not use AI voice generation (the brief bans AI).
+Use your own voices for the voiceover.
 
 ---
 

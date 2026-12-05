@@ -6,14 +6,14 @@ Items marked ⚠️ are ambiguous, contradictory, or easy to get wrong. The "Our
 ## 0. Check of the brief itself
 
 - The PDF was checked for hidden content (white or near-white text, tiny fonts, text outside the page, invisible text mode, text under shapes). **None was found.** All text is black on white; the only coloured text is the blue "this form" link. The document's internal title is "Copy of Project 3D World Navigation.docx", which is harmless.
-- **Technical Constraints say: "AI is strictly not allowed."** This overrides any idea of using AI to write or fix code. See `ACADEMIC_INTEGRITY.md` and `AGENTS.md`.
+- **Technical Constraints say: "AI is strictly not allowed."** Ahmed reports the TA and instructors approved AI use for this team. Get that in writing. See `ACADEMIC_INTEGRITY.md` and `AGENTS.md`.
 
 ## 1. Technical constraints
 
 - [ ] OpenGL **3.3 or later, core profile** (no `glBegin`/`glEnd`, no fixed-function lighting).
 - [ ] Our **own** vertex and fragment shaders.
 - [ ] Any extra libraries are allowed (GLFW, GLAD, GLM, stb_image, Assimp, an audio library).
-- [ ] No AI-written code. ⚠️ Our decision: also no AI-generated models, textures, sounds or voiceover, because "AI is strictly not allowed" doesn't limit itself to code.
+- [ ] AI use follows `ACADEMIC_INTEGRITY.md`: approved per the TA/instructors (approval saved in writing), and every member understands the code they committed. ⚠️ Ask the TA whether AI-generated models, textures, sounds or voiceover are also fine before using any.
 
 ## 2. Scenes
 

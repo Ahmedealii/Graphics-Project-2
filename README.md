@@ -5,9 +5,9 @@ Team: **Ahmed Essam, Kirolos, Mina, Youssef**
 
 **Deadline: Saturday, 12 December 2026 @ 11:59 PM.** Submit through the course form.
 
-> **Course rule: "AI is strictly not allowed."** (Technical Constraints, page 5 of the brief.)
-> Every line of code in `src/` and `shaders/` must be written by a team member who can explain it.
-> AI coding assistants are told this in [`AGENTS.md`](AGENTS.md). Read it before you open any AI tool in this folder.
+> **AI use:** the brief says "AI is strictly not allowed", but the TA and instructors told Ahmed the team may use it (get this in writing; see [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md)).
+> Every line of code in `src/` and `shaders/` must be understood by the member who commits it.
+> AI assistants follow the guidelines in [`AGENTS.md`](AGENTS.md): explain and guide first, small explained changes.
 
 ## What we are building
 
@@ -33,8 +33,8 @@ Theme: **TBD**. Pick it on day 1 and write it here. (A theme with two natural ro
 | [`docs/REQUIREMENTS_CHECKLIST.md`](docs/REQUIREMENTS_CHECKLIST.md) | Every requirement from the brief, with ambiguities and traps flagged. Tick it before submitting. |
 | [`docs/CONTROLS.md`](docs/CONTROLS.md) | The one agreed key map, so features don't fight over keys. |
 | [`docs/ASSETS.md`](docs/ASSETS.md) | Where every model, texture and sound came from, and its license. |
-| [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md) | How we stay clear of plagiarism and AI-policy problems. |
-| [`AGENTS.md`](AGENTS.md) | Rules for any AI assistant opened in this repo. |
+| [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md) | AI use approval and how we stay clear of plagiarism problems. |
+| [`AGENTS.md`](AGENTS.md) | Guidelines for any AI assistant opened in this repo. |
 
 ## Folder layout
 
