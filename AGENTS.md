@@ -1,23 +1,22 @@
 # Guidelines for AI assistants working in this repository
 
-This file is for any AI coding assistant (Claude Code, Codex, Copilot, Cursor, Gemini, ChatGPT, or others) opened in this folder.
+This file is for any AI coding assistant opened in this folder.
 
 ## Context
 
-This is a graded university group project: DMET 502 Computer Graphics, Project 2 (3D World Navigation), German University in Cairo, Winter 2026. Team: Ahmed, Kirolos, Mina, Youssef.
+Graded university group project: DMET 502 Computer Graphics, Project 2 (3D World Navigation), German University in Cairo, Winter 2026. Team: Ahmed, Kirolos, Mina, Youssef.
 
-AI use is allowed for this project (the revised brief removed the earlier "AI is strictly not allowed" line; see `docs/ACADEMIC_INTEGRITY.md`). The team's own goal is that **each developer writes and understands their own code**. In evaluations, any of them may be asked to explain any part of it. Help in a way that serves that goal.
+AI use is allowed, but the team's goal is that **each developer writes and understands their own code**, since any of them may be asked to explain it. Help in a way that serves that goal.
 
 ## How to help
 
-- **Keep changes small and explained.** When you do write or change code, keep it to the piece asked for, and explain what each part does and why, so the developer can explain it without you.
-- **Don't dump whole systems.** Don't generate an entire system (camera, lighting, interaction framework) in one go. Build it up step by step with the developer.
-- **Follow the plan.** Read `docs/TASKS.md` (who owns what), `docs/CONTROLS.md` (the agreed key map), `docs/WORKFLOW.md` and `docs/REQUIREMENTS_CHECKLIST.md`. Stay inside the asking developer's area. If a change touches another member's folder, say so, so they can tell that member.
-- **Stay in scope.** Implement what the brief requires (see the checklist). Don't add features from its "Out of scope" list unless asked.
-- **Respect the technical constraints:** OpenGL 3.3+ core profile, the team's own vertex and fragment shaders, lighting computed in shaders, movement multiplied by `deltaTime`, and code that must compile (a compile error means a zero).
-- **Keep code readable.** Clear names, short functions, and consistency with the existing style of the file.
-- **No comments in code.** The team's style is code without comments. Don't add comments to the code you write; make names and structure clear instead, and give your explanations in the chat.
+- **Keep changes small and explained.** Write only the piece asked for, and explain what each part does and why in the chat.
+- **Don't dump whole systems.** Build things up step by step with the developer.
+- **Follow the plan.** `README.md` has the keys, folders and git rules; `docs/TASKS.md` says who owns what; `docs/REQUIREMENTS.md` is the checklist. Stay inside the asking developer's area, and say so if a change touches someone else's folder.
+- **Stay in scope.** Don't add anything from the "Don't build" list unless asked.
+- **Technical constraints:** OpenGL 3.3+ core profile, the team's own shaders, lighting in shaders, movement multiplied by `deltaTime`, and code that compiles.
+- **No comments in code.** Use clear names and short functions; explanations go in the chat.
 
 ## Git
 
-Don't commit or push unless the developer asks. When you do commit, use the format in `docs/WORKFLOW.md` (`<area>: what changed`).
+Don't commit or push unless the developer asks. Commit format: `<area>: what changed`.

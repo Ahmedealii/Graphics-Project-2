@@ -3,71 +3,82 @@
 German University in Cairo, Winter 2026.
 Team: **Ahmed Essam, Kirolos, Mina, Youssef**
 
-**Deadline: Saturday, 12 December 2026 @ 11:59 PM.** Submit through the course form.
+Theme: **TBD** (pick one with two natural rooms, e.g. a haunted house with a living room and a basement).
 
-> Every line of code in `src/` and `shaders/` must be understood by the member who commits it.
-> AI assistants follow the guidelines in [`AGENTS.md`](AGENTS.md).
+## The docs (only three)
+
+| File | Read it for |
+| --- | --- |
+| `README.md` (this file) | What we are building, keys, folders, how we use git |
+| [`docs/TASKS.md`](docs/TASKS.md) | Who builds what |
+| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | Everything the brief asks the game to do, as a checklist |
+
+`AGENTS.md` / `CLAUDE.md` are only for AI assistants.
 
 ## What we are building
 
-An explorable 3D world in modern OpenGL (3.3+ core profile, our own vertex and fragment shaders) with:
+A 3D world in OpenGL 3.3+ core profile with our own shaders:
 
-- **Two scenes (rooms) from one theme**, each built from at least 8 different textured, imported models, with a ground and walls the player cannot leave.
-- **A player model** moved with the keyboard (time-based), with **first-person and third-person** cameras.
-- **Four interactive objects** that respond to the interact key only when the player is inside each object's own distance and viewing angle. The camera flies to a preset shot of the object, then everything resets.
-- **Four on-screen view buttons**: Top, Front, Side, and Perspective (first/third-person toggle).
-- **Three light types** (directional, point, spot) computed in our shaders, with intensities that change.
-- **A horror mode** toggled by one key: camera shake, creepy lights, and objects moving on their own.
-- **Bonus:** five different sound effects.
-- **A 2 to 5 minute video** with voiceover, in the order the brief requires.
+- Two rooms from one theme, each with 8+ different textured, imported models, a ground and walls.
+- A player moved with the keyboard (time-based), seen in first-person or third-person.
+- 4 interactive objects per room: press E when close and facing one, the camera flies to it, it animates, then everything resets.
+- 4 on-screen view buttons: Top, Front, Side, Perspective.
+- 3 lights (directional, point, spot) computed in our shaders, with changing intensity.
+- Horror mode (H): camera shake, creepy lights, objects moving on their own.
+- Bonus: 5 different sound effects.
 
-Theme: **TBD**. Pick it on day 1 and write it here. (A theme with two natural rooms works best: for example a haunted house with a living room and a basement, or a museum with two galleries.)
+## Keys
 
-## Documents
+Add a key here before you use it in code.
 
-| File | What it is for |
-| --- | --- |
-| [`docs/TASKS.md`](docs/TASKS.md) | Who does what. Every member works on every part of the project. |
-| [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | Branches, commits, merging, daily plan up to the deadline. |
-| [`docs/REQUIREMENTS_CHECKLIST.md`](docs/REQUIREMENTS_CHECKLIST.md) | Every requirement from the brief, with ambiguities and traps flagged. Tick it before submitting. |
-| [`docs/CONTROLS.md`](docs/CONTROLS.md) | The one agreed key map, so features don't fight over keys. |
-| [`docs/ASSETS.md`](docs/ASSETS.md) | Where every model, texture and sound came from, and its license. |
-| [`AGENTS.md`](AGENTS.md) | Guidelines for any AI assistant opened in this repo. |
+| Key | Action | Owner |
+| --- | --- | --- |
+| W / A / S / D | Move | Kirolos |
+| Arrow keys | Turn (look left/right/up/down) | Kirolos |
+| E | Interact (only in range and facing the object) | Youssef |
+| 1 / 2 | Switch to Scene 1 / Scene 2 | Youssef |
+| F1 / F2 / F3 | Top / Front / Side view button | Ahmed (button), Kirolos (camera) |
+| F4 | Perspective button: first-person ↔ third-person | Ahmed (button), Kirolos (camera) |
+| Esc | Back to normal view from Top/Front/Side | Kirolos |
+| H | Horror mode on/off | Youssef |
+| J / K / L | Change directional / point / spot light | Mina |
+| M | Mute sound | Ahmed |
 
-## Folder layout
+(S is "move back", so the Side view uses F3 instead.)
+
+## Folders
 
 ```
-src/
-  core/         window, input, shader loading, model and texture loading, main loop
-  scene/        scene description (models + model matrices), scene manager and switching
-  player/       player model, movement, boundaries
-  camera/       first-person, third-person, top/front/side views, camera transitions
-  lighting/     light structs, uploading lights to shaders, light animations
-  interaction/  interactable objects, range/angle checks, interaction animations and reset
-  ui/           on-screen view buttons
-  horror/       horror toggle, camera shake, light and object horror animations
-  audio/        bonus sound effects
-shaders/        .vert / .frag files (these ARE code and must be submitted)
-assets/         models, textures, audio (not submitted, but needed to run)
-external/       third-party libraries (GLFW, GLAD, GLM, stb_image, Assimp, ...)
-docs/           planning documents
+src/core/         window, main loop, deltaTime, input, shaders, model loading   (Ahmed)
+src/ui/           on-screen view buttons                                          (Ahmed)
+src/audio/        sound effects                                                   (Ahmed)
+src/player/       player model, movement, boundaries                              (Kirolos)
+src/camera/       all camera views and camera shake                               (Kirolos)
+src/lighting/     lights and light animation                                      (Mina)
+shaders/          .vert / .frag files                                             (Mina)
+src/interaction/  interactive objects                                             (Youssef)
+src/scene/        scenes and scene switching                                      (Youssef)
+src/horror/       horror toggle and moving objects                                (Youssef)
+assets/           models, textures, sounds
+external/         libraries (GLFW, GLAD, GLM, stb_image, Assimp, audio)
 ```
 
-Each folder is owned by one person (see `docs/TASKS.md`), but everyone writes code in several folders.
+## Rules
 
-## Code style
+- **The code must always compile.** A compile error means a zero.
+- Movement and animation are multiplied by `deltaTime`.
+- No comments in the code: use clear names and short functions instead.
+- Every model must be textured and different from every other model (no repeats, not even between scenes).
+- Each person must be able to explain the code they commit.
 
-- **No comments in the code** (team style choice). Make the code explain itself with clear names for variables, functions and files, and short functions.
-- Explanations belong in commit messages, in the group chat, and in the walkthroughs (see `docs/TASKS.md`).
-- Keep the existing style of a file when you edit it.
+## Git
+
+- `main` always builds. Work on a branch named `<name>/<feature>` (e.g. `mina/spotlight`).
+- Before merging into `main`: pull `main`, build, run, check both scenes still load.
+- Commit messages: `<area>: what changed` (e.g. `camera: third-person offset`).
+- Only edit someone else's folder after telling them in the group chat.
+- Agree on function names in the chat before coding against someone else's part (especially the camera and interaction APIs).
 
 ## Build
 
-To be filled in by Ahmed on day 1 (see the core task in `docs/TASKS.md`): the build system (CMake or a Visual Studio solution), the library versions, and the exact steps to build and run on a clean machine. Every member must be able to build `main` on their own laptop by the end of day 1.
-
-## Submission (summary; full list in the checklist)
-
-- Zip named `[Team name]-[Name of one team member].zip`, containing source code (`.h`, `.cpp`, **and the shader files**) and the build files, uploaded to a Drive link with access granted to the TAs.
-- Assets are not required in the zip.
-- **The code must compile.** A compilation error means a zero.
-- Video link submitted through the same form.
+Ahmed fills this in on day 1: build system, library versions, and exact steps to build and run.
