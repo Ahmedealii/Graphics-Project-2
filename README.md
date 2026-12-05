@@ -81,4 +81,19 @@ external/         libraries (GLFW, GLAD, GLM, stb_image, Assimp, audio)
 
 ## Build
 
-Ahmed fills this in on day 1: build system, library versions, and exact steps to build and run.
+Needs **Visual Studio 2022 or 2026** with the "Desktop development with C++" workload (it includes CMake) and an internet connection the first time (CMake downloads the libraries).
+
+**Easiest:** open the project folder in Visual Studio (File → Open → Folder), wait for CMake to finish, pick `WorldNavigation.exe` as the startup item, press F5.
+
+**From a terminal** (Developer PowerShell for VS):
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Debug
+.\build\Debug\WorldNavigation.exe
+```
+
+The first build takes a few minutes (Assimp is big). After that it's fast.
+
+Libraries (downloaded automatically): GLFW 3.4, GLM 1.0.1, stb_image, Assimp 5.4.3 (OBJ, FBX, glTF only). GLAD (OpenGL 3.3 core) is already in `external/glad`.
+New `.cpp` files anywhere in `src/` are picked up automatically; just re-run CMake.
