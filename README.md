@@ -5,7 +5,6 @@ Team: **Ahmed Essam, Kirolos, Mina, Youssef**
 
 **Deadline: Saturday, 12 December 2026 @ 11:59 PM.** Submit through the course form.
 
-> See [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md).
 > Every line of code in `src/` and `shaders/` must be understood by the member who commits it.
 > AI assistants follow the guidelines in [`AGENTS.md`](AGENTS.md).
 
