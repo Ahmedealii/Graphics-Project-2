@@ -32,7 +32,6 @@ Theme: **TBD**. Pick it on day 1 and write it here. (A theme with two natural ro
 | [`docs/REQUIREMENTS_CHECKLIST.md`](docs/REQUIREMENTS_CHECKLIST.md) | Every requirement from the brief, with ambiguities and traps flagged. Tick it before submitting. |
 | [`docs/CONTROLS.md`](docs/CONTROLS.md) | The one agreed key map, so features don't fight over keys. |
 | [`docs/ASSETS.md`](docs/ASSETS.md) | Where every model, texture and sound came from, and its license. |
-| [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md) | AI use approval and how we stay clear of plagiarism problems. |
 | [`AGENTS.md`](AGENTS.md) | Guidelines for any AI assistant opened in this repo. |
 
 ## Folder layout
