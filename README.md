@@ -5,7 +5,7 @@ Team: **Ahmed Essam, Kirolos, Mina, Youssef**
 
 **Deadline: Saturday, 12 December 2026 @ 11:59 PM.** Submit through the course form.
 
-> **AI use:** the brief says "AI is strictly not allowed", but the TA and instructors told Ahmed the team may use it (get this in writing; see [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md)).
+> **AI use:** allowed. The revised brief (sent 5 Dec 2026) no longer contains the "AI is strictly not allowed" line; see [`docs/ACADEMIC_INTEGRITY.md`](docs/ACADEMIC_INTEGRITY.md).
 > Every line of code in `src/` and `shaders/` must be understood by the member who commits it.
 > AI assistants follow the guidelines in [`AGENTS.md`](AGENTS.md): explain and guide first, small explained changes.
 
@@ -56,6 +56,12 @@ docs/           planning documents
 ```
 
 Each folder is owned by one person (see `docs/TASKS.md`), but everyone writes code in several folders.
+
+## Code style
+
+- **No comments in the code** (team style choice). Make the code explain itself with clear names for variables, functions and files, and short functions.
+- Explanations belong in commit messages, in the group chat, and in the walkthroughs (see `docs/TASKS.md`).
+- Keep the existing style of a file when you edit it.
 
 ## Build
 

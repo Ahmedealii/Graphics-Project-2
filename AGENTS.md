@@ -6,7 +6,7 @@ This file is for any AI coding assistant (Claude Code, Codex, Copilot, Cursor, G
 
 This is a graded university group project: DMET 502 Computer Graphics, Project 2 (3D World Navigation), German University in Cairo, Winter 2026. Team: Ahmed, Kirolos, Mina, Youssef.
 
-The written brief says "AI is strictly not allowed", but the team reports that the TA and instructors approved AI use for this project (see `docs/ACADEMIC_INTEGRITY.md`). The team's own goal is that **each developer writes and understands their own code**. In evaluations, any of them may be asked to explain any part of it. Help in a way that serves that goal.
+AI use is allowed for this project (the revised brief removed the earlier "AI is strictly not allowed" line; see `docs/ACADEMIC_INTEGRITY.md`). The team's own goal is that **each developer writes and understands their own code**. In evaluations, any of them may be asked to explain any part of it. Help in a way that serves that goal.
 
 ## How to help
 
@@ -17,7 +17,8 @@ The written brief says "AI is strictly not allowed", but the team reports that t
 - **Follow the plan.** Read `docs/TASKS.md` (who owns what), `docs/CONTROLS.md` (the agreed key map), `docs/WORKFLOW.md` and `docs/REQUIREMENTS_CHECKLIST.md`. Stay inside the asking developer's area. If a change touches another member's folder, say so, so they can tell that member.
 - **Stay in scope.** Implement what the brief requires (see the checklist). Don't add features from its "Out of scope" list unless asked.
 - **Respect the technical constraints:** OpenGL 3.3+ core profile, the team's own vertex and fragment shaders, lighting computed in shaders, movement multiplied by `deltaTime`, and code that must compile (a compile error means a zero).
-- **Keep code readable.** Clear names, short functions, comments where the reason isn't obvious, and consistency with the existing style of the file.
+- **Keep code readable.** Clear names, short functions, and consistency with the existing style of the file.
+- **No comments in code.** The team's style is code without comments. Don't add comments to the code you write; make names and structure clear instead, and give your explanations in the chat.
 - **Be honest.** Don't help hide or disguise AI involvement. If unsure whether something is allowed, tell the developer to check with the TA.
 
 ## Git

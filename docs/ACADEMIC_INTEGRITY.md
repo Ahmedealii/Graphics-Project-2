@@ -2,11 +2,13 @@
 
 The goal of this file is simple: everything we submit is our own work, and each of us can explain it. That's what keeps a team out of a cheating case, not any trick.
 
-## The course rule
+## The course rule on AI
 
-The brief's Technical Constraints say **"AI is strictly not allowed."**
+The first version of the brief said under Technical Constraints: **"AI is strictly not allowed."**
 
-**Update (5 Dec 2026):** Ahmed asked the TA and the instructors, and they said the team may use AI for this project. **Get that approval in writing** (an email or a message from the TA, kept in the group chat or a screenshot), because the written brief still says the opposite, and an evaluator who didn't hear the conversation will go by the brief.
+**The revised brief (received by Ahmed from the course staff on 5 Dec 2026) removes that line.** Everything else in it is unchanged. Before that, Ahmed had asked the TA and the instructors, who said the team may use AI. So AI use is allowed for this project.
+
+Keep the revised PDF, and the message it came with, in the group chat or a shared drive, in case anyone looks at the old version later.
 
 How we use AI:
 
@@ -23,7 +25,7 @@ How we use AI:
 | Risk | What we do |
 | --- | --- |
 | Copying code from another team or from last year | Don't. Don't share our repo or code with other teams. Keep the GitHub repo **private**. |
-| Copying a tutorial's code line by line (e.g. a LearnOpenGL class) | Learning from tutorials and lectures is normal. Close the tutorial, write it yourself, and understand every line. If you follow a tutorial closely, note the source in a comment. |
+| Copying a tutorial's code line by line (e.g. a LearnOpenGL class) | Learning from tutorials and lectures is normal. Close the tutorial, write it yourself, and understand every line. If you follow a tutorial closely, name the source in your commit message. |
 | A member can't explain code in their own part | Everyone writes their own part (see `TASKS.md`). Commit your own work from your own account. |
 | Nobody can explain someone else's part in the evaluation | Day 6 walkthroughs (see `TASKS.md`, "Knowledge sharing"). |
 | Unlicensed or uncredited assets | Use free, properly licensed models/sounds and list them in `ASSETS.md`. Credit them in the video if the license asks for it. |
