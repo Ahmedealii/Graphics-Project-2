@@ -1,0 +1,30 @@
+# Build output
+build/
+out/
+bin/
+obj/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.exe
+*.obj.tmp
+*.o
+*.pdb
+*.ilk
+*.idb
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Submission zips and video exports
+*.zip
+*.mp4
+*.mkv
