@@ -2,6 +2,7 @@
 #include "core/Paths.h"
 #include "core/Shader.h"
 
+#include <glad/glad.h>
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
@@ -28,11 +29,33 @@ Model::Model(const std::string& relativePath)
         meshes.push_back(createMesh(scene->mMeshes[i], scene));
 }
 
+void beginGlassPass()
+{
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDepthMask(GL_FALSE);
+}
+
+void endGlassPass()
+{
+    glDepthMask(GL_TRUE);
+    glDisable(GL_BLEND);
+}
+
 void Model::draw(const Shader& shader, const Transform& transform) const
+{
+    draw(shader, transform, RenderPass::Solid);
+    beginGlassPass();
+    draw(shader, transform, RenderPass::Glass);
+    endGlassPass();
+}
+
+void Model::draw(const Shader& shader, const Transform& transform, RenderPass pass) const
 {
     shader.setMat4("model", transform.matrix());
     for (const auto& mesh : meshes)
-        mesh->draw(shader);
+        if (mesh->isTransparent() == (pass == RenderPass::Glass))
+            mesh->draw(shader);
 }
 
 std::unique_ptr<Mesh> Model::createMesh(const aiMesh* sourceMesh, const aiScene* scene)

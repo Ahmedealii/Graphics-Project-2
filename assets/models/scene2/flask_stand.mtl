@@ -1,0 +1,18 @@
+newmtl bracket_blue
+map_Kd bracket_blue.png
+
+newmtl steel
+map_Kd ../scene1/steel.png
+
+newmtl glass
+map_Kd glass.png
+
+newmtl plastic_white
+map_Kd plastic_white.png
+
+newmtl fire_red
+map_Kd ../scene1/fire_red.png
+
+newmtl liquid
+map_Kd liquid.png
+

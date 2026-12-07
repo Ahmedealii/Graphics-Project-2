@@ -9,6 +9,15 @@
 #include <string>
 #include <vector>
 
+enum class RenderPass
+{
+    Solid,
+    Glass
+};
+
+void beginGlassPass();
+void endGlassPass();
+
 struct aiMaterial;
 struct aiMesh;
 struct aiScene;
@@ -22,6 +31,7 @@ public:
     Model& operator=(const Model&) = delete;
 
     void draw(const Shader& shader, const Transform& transform) const;
+    void draw(const Shader& shader, const Transform& transform, RenderPass pass) const;
     bool isLoaded() const { return !meshes.empty(); }
 
 private:

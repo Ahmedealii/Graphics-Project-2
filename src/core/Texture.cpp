@@ -5,6 +5,16 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 
+static bool hasSeeThroughPixels(const unsigned char* pixels, int width, int height, int channels)
+{
+    if (channels != 4)
+        return false;
+    for (int i = 0; i < width * height; ++i)
+        if (pixels[i * 4 + 3] < 250)
+            return true;
+    return false;
+}
+
 std::unique_ptr<Texture> Texture::fromPixels(const unsigned char* pixels, int width, int height, int channels)
 {
     GLenum format = channels == 4 ? GL_RGBA : channels == 3 ? GL_RGB : GL_RED;
@@ -21,7 +31,7 @@ std::unique_ptr<Texture> Texture::fromPixels(const unsigned char* pixels, int wi
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-    return std::unique_ptr<Texture>(new Texture(id));
+    return std::unique_ptr<Texture>(new Texture(id, hasSeeThroughPixels(pixels, width, height, channels)));
 }
 
 std::unique_ptr<Texture> Texture::fromFile(const std::string& fullPath)

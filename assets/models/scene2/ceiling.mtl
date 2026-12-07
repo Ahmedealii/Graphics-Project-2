@@ -1,0 +1,21 @@
+newmtl plaster
+map_Kd ../scene1/lab_ceiling.png
+
+newmtl diffuser
+map_Kd diffuser.png
+
+newmtl fixture_white
+map_Kd ../scene1/fixture_white.png
+
+newmtl tube_diffuser
+map_Kd ../scene1/tube_diffuser.png
+
+newmtl ac_grille
+map_Kd ac_grille.png
+
+newmtl steel
+map_Kd ../scene1/steel.png
+
+newmtl black
+map_Kd black.png
+

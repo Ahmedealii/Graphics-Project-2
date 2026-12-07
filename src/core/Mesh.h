@@ -24,6 +24,7 @@ public:
     Mesh& operator=(const Mesh&) = delete;
 
     void draw(const Shader& shader) const;
+    bool isTransparent() const;
 
 private:
     unsigned int vertexArray = 0;

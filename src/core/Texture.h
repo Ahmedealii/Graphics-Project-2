@@ -16,11 +16,13 @@ public:
     Texture& operator=(const Texture&) = delete;
 
     void bind(int textureUnit) const;
+    bool isTransparent() const { return transparent; }
 
 private:
-    explicit Texture(unsigned int id) : textureId(id) {}
+    Texture(unsigned int id, bool transparent) : textureId(id), transparent(transparent) {}
 
     static std::unique_ptr<Texture> fromPixels(const unsigned char* pixels, int width, int height, int channels);
 
     unsigned int textureId = 0;
+    bool transparent = false;
 };

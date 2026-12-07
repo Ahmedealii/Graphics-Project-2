@@ -3,7 +3,14 @@
 German University in Cairo, Winter 2026.
 Team: **Ahmed Essam, Kirolos, Mina, Youssef**
 
-Theme: **TBD** (pick one with two natural rooms, e.g. a haunted house with a living room and a basement).
+Theme: **GUC B Building at night.** A GUC student explores two rooms of the B Building:
+
+- **Scene 1: B Building hallway with light grey lockers, opening into the Business Informatics computer lab** (PCs, server rack, projector, whiteboard).
+- **Scene 2: Pharmacy lab** (centrifuge, beakers, microscope, medicine cabinet, anatomy skeleton).
+
+Rooms are modelled on photos of the real GUC B Building.
+
+**Horror mode:** the building is haunted after hours by the ghost of a student who failed their exam. Lights flicker, the camera shakes, chairs roll, screens and the projector switch on by themselves, papers and bottles move.
 
 ## The docs (only three)
 

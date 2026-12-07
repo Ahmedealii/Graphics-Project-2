@@ -1,0 +1,6 @@
+newmtl black
+map_Kd black.png
+
+newmtl black_metal
+map_Kd black_metal.png
+

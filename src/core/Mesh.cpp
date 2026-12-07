@@ -38,6 +38,11 @@ Mesh::~Mesh()
     glDeleteVertexArrays(1, &vertexArray);
 }
 
+bool Mesh::isTransparent() const
+{
+    return diffuseTexture->isTransparent();
+}
+
 void Mesh::draw(const Shader& shader) const
 {
     diffuseTexture->bind(0);
