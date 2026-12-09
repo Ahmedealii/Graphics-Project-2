@@ -1,0 +1,39 @@
+newmtl steel
+map_Kd ../scene1/steel.png
+
+newmtl bracket_blue
+map_Kd bracket_blue.png
+
+newmtl glass
+map_Kd glass.png
+
+newmtl plastic_white
+map_Kd plastic_white.png
+
+newmtl liquid_white
+map_Kd liquid_white.png
+
+newmtl cylinder_plastic
+map_Kd cylinder_plastic.png
+
+newmtl paper
+map_Kd paper.png
+
+newmtl black
+map_Kd black.png
+
+newmtl calculator
+map_Kd calculator.png
+
+newmtl goggles
+map_Kd goggles.png
+
+newmtl shelf_cloth
+map_Kd shelf_cloth.png
+
+newmtl strip_yellow
+map_Kd strip_yellow.png
+
+newmtl strip_purple
+map_Kd strip_purple.png
+

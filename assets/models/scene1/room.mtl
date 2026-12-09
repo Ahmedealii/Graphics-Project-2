@@ -1,5 +1,54 @@
 newmtl floor
-map_Kd floor.png
+map_Kd floor_tile.png
 
-newmtl wall
-map_Kd wall.png
+newmtl hallway_wall
+map_Kd hallway_wall.png
+
+newmtl skirting
+map_Kd skirting.png
+
+newmtl lab_wall
+map_Kd lab_wall.png
+
+newmtl lab_skirting
+map_Kd lab_skirting.png
+
+newmtl door_frame
+map_Kd door_frame.png
+
+newmtl door_blue
+map_Kd door_blue.png
+
+newmtl glass
+map_Kd glass.png
+
+newmtl vision_frame
+map_Kd vision_frame.png
+
+newmtl steel
+map_Kd steel.png
+
+newmtl dark_wall
+map_Kd dark_wall.png
+
+newmtl dark_floor
+map_Kd dark_floor.png
+
+newmtl fire_box_front
+map_Kd fire_box_front.png
+
+newmtl fire_red
+map_Kd fire_red.png
+
+newmtl poster_salmon
+map_Kd poster_salmon.png
+
+newmtl poster_paper
+map_Kd poster_paper.png
+
+newmtl blinds
+map_Kd blinds.png
+
+newmtl blind_bar
+map_Kd blind_bar.png
+

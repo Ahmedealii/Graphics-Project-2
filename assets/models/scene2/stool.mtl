@@ -1,0 +1,9 @@
+newmtl wood_seat
+map_Kd wood_seat.png
+
+newmtl black_metal
+map_Kd black_metal.png
+
+newmtl black
+map_Kd black.png
+

@@ -1,0 +1,24 @@
+newmtl ceiling_tile
+map_Kd ceiling_tile.png
+
+newmtl lab_ceiling
+map_Kd lab_ceiling.png
+
+newmtl light_panel
+map_Kd light_panel.png
+
+newmtl fixture_white
+map_Kd fixture_white.png
+
+newmtl tube_diffuser
+map_Kd tube_diffuser.png
+
+newmtl cctv_dome
+map_Kd cctv_dome.png
+
+newmtl exit_sign
+map_Kd exit_sign.png
+
+newmtl steel
+map_Kd steel.png
+

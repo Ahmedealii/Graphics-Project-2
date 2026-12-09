@@ -1,0 +1,9 @@
+newmtl chair_frame
+map_Kd chair_frame.png
+
+newmtl plastic_black
+map_Kd plastic_black.png
+
+newmtl chair_wood
+map_Kd chair_wood.png
+

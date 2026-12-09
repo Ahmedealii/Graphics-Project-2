@@ -1,0 +1,9 @@
+newmtl black_metal
+map_Kd black_metal.png
+
+newmtl black
+map_Kd black.png
+
+newmtl steel
+map_Kd ../scene1/steel.png
+

@@ -1,0 +1,24 @@
+newmtl dark_metal
+map_Kd dark_metal.png
+
+newmtl shelf_cloth
+map_Kd shelf_cloth.png
+
+newmtl glass
+map_Kd glass.png
+
+newmtl black
+map_Kd black.png
+
+newmtl organ_red
+map_Kd organ_red.png
+
+newmtl organ_pink
+map_Kd organ_pink.png
+
+newmtl paper
+map_Kd paper.png
+
+newmtl cardboard
+map_Kd cardboard.png
+

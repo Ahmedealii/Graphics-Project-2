@@ -1,0 +1,27 @@
+newmtl desk_wood
+map_Kd desk_wood.png
+
+newmtl frame_grey
+map_Kd frame_grey.png
+
+newmtl plastic_black
+map_Kd plastic_black.png
+
+newmtl monitor_screen
+map_Kd monitor_screen.png
+
+newmtl keyboard
+map_Kd keyboard.png
+
+newmtl pc_front
+map_Kd pc_front.png
+
+newmtl pc_case
+map_Kd pc_case.png
+
+newmtl chair_frame
+map_Kd chair_frame.png
+
+newmtl chair_wood
+map_Kd chair_wood.png
+

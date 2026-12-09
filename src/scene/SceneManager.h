@@ -7,6 +7,8 @@
 #include "scene/Scene1Room.h"
 #include "scene/Scene2Room.h"
 
+#include <vector>
+
 enum class SceneId
 {
     Scene1 = 1,
@@ -20,7 +22,7 @@ public:
     bool switchTo(SceneId targetScene, Audio& audio);
 
     void draw(const Shader& shader) const;
-    RoomBounds walkableBounds() const;
+    std::vector<RoomBounds> walkableAreas() const;
     SceneId activeScene() const { return currentScene; }
 
 private:

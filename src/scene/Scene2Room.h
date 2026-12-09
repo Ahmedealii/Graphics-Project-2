@@ -4,18 +4,37 @@
 #include "core/Transform.h"
 #include "scene/RoomBounds.h"
 
+#include <vector>
+
 class Scene2Room
 {
 public:
     Scene2Room();
 
-    void draw(const Shader& shader) const;
-    RoomBounds walkableBounds() const;
+    void draw(const Shader& shader, bool showCeiling = true) const;
+    std::vector<RoomBounds> walkableAreas() const;
+
+    Transform flaskStandTransform;
+    Transform benchClutterTransform;
+    Transform glassCabinetTransform;
+    Transform stoolTransform;
+    Transform skeletonStandTransform;
+    Transform skeletonTransform;
+    Transform displayBaseTransform;
+    Transform anatomyTorsoTransform;
 
 private:
-    static constexpr float halfSize = 10.0f;
-    static constexpr float wallClearance = 0.5f;
-
     Model room;
+    Model ceiling;
+    Model flaskStand;
+    Model benchClutter;
+    Model glassCabinet;
+    Model stool;
+    Model skeletonStand;
+    Model skeleton;
+    Model displayBase;
+    Model anatomyTorso;
     Transform roomTransform;
+
+    void drawPass(const Shader& shader, bool showCeiling, RenderPass pass) const;
 };

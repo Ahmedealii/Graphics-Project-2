@@ -27,11 +27,8 @@ int main()
 
         Shader texturedShader("shaders/textured.vert", "shaders/textured.frag");
         Scene1Room scene1Room;
-        Model testCube("assets/models/test/cube.obj");
-        Transform testCubeTransform;
-        testCubeTransform.position = {0.0f, 0.5f, 0.0f};
 
-        glm::mat4 view = glm::lookAt(glm::vec3(0.0f, 3.0f, 9.0f), glm::vec3(0.0f, 1.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        glm::mat4 view = glm::lookAt(glm::vec3(-7.3f, 1.6f, 0.0f), glm::vec3(0.0f, 1.4f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
         audio.playMusic("background_music.mp3");
 
@@ -45,8 +42,6 @@ int main()
             if (auto pressed = viewButtons.pressedButton(input))
                 viewButtons.setActive(*pressed);
 
-            testCubeTransform.rotationDegrees.y += 45.0f * deltaTime;
-
             glClearColor(0.05f, 0.05f, 0.08f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -55,7 +50,6 @@ int main()
             texturedShader.setMat4("view", view);
             texturedShader.setMat4("projection", projection);
             scene1Room.draw(texturedShader);
-            testCube.draw(texturedShader, testCubeTransform);
 
             viewButtons.draw(window.width(), window.height());
 

@@ -8,17 +8,17 @@ Everyone gets the same amount of work:
 ## Part 1: systems
 
 ### Ahmed: engine, Scene 1 room, view buttons, sound
-- [ ] Build setup with GLFW, GLAD, GLM, stb_image, Assimp; write the steps in the README (day 1, others depend on it).
-- [ ] Window, OpenGL 3.3 core, main loop, `deltaTime`.
-- [ ] Shader class (load, compile, link, set uniforms).
-- [ ] Load textured models from files; each object has its own model matrix.
-- [ ] Input helper: "key held" and "key pressed once".
+- [x] Build setup with GLFW, GLAD, GLM, stb_image, Assimp; write the steps in the README (day 1, others depend on it).
+- [x] Window, OpenGL 3.3 core, main loop, `deltaTime`.
+- [x] Shader class (load, compile, link, set uniforms).
+- [x] Load textured models from files; each object has its own model matrix.
+- [x] Input helper: "key held" and "key pressed once".
 - [ ] Scene 1 room: ground, walls, and boundary limits (min/max X and Z) for Kirolos.
 - [ ] On-screen buttons Top / Front / Side / Perspective, drawn in 2D, highlighted when active, pressed with F1–F4. They call Kirolos's camera functions.
-- [ ] Sound system: `playSound(name)`, background music, M to mute. The game must still run if sound files are missing.
+- [x] Sound system: `playSound(name)`, background music, M to mute. The game must still run if sound files are missing.
 
 ### Kirolos: player and cameras
-- [ ] Textured player model that fits the theme.
+- [ ] Textured player model: a GUC student (e.g. with a backpack).
 - [ ] WASD movement and arrow-key turning, multiplied by `deltaTime`.
 - [ ] Boundaries: the player can't leave the room.
 - [ ] First-person camera (at the player's eyes).
@@ -31,7 +31,7 @@ Everyone gets the same amount of work:
 - [ ] Main vertex + fragment shader with lighting computed in the shader on textured models.
 - [ ] Directional, point and spot light, each clearly visible on models in both rooms.
 - [ ] J / K / L change each light's intensity or colour; at least one light also animates on its own.
-- [ ] Scene 2 room: ground, walls, and boundary limits for Kirolos.
+- [x] Scene 2 room: ground, walls, and boundary limits for Kirolos.
 - [ ] Horror: creepy lights (dim, flicker, moving spotlight), back to normal when off.
 
 ### Youssef: interactions, scene switching, horror mode
@@ -47,12 +47,14 @@ Everyone gets the same amount of work:
 Each member adds **4 models**: in each room, 1 interactive + 1 decor. 4 members × 2 = 8 models per room, 4 of them interactive.
 Each scene uses all four animation types, and each member does two different types.
 
-| Member | Scene 1 interactive | Scene 1 decor | Scene 2 interactive | Scene 2 decor |
+Scene 1 = BI computer lab, Scene 2 = Pharmacy lab. Desks, tables and the player don't count toward the 8.
+
+| Member | Scene 1 interactive | Scene 1 decor (horror) | Scene 2 interactive | Scene 2 decor (horror) |
 | --- | --- | --- | --- | --- |
-| Ahmed | ... (rotate) | ... | ... (colour) | ... |
-| Kirolos | ... (move) | ... | ... (scale) | ... |
-| Mina | ... (colour) | ... | ... (rotate) | ... |
-| Youssef | ... (scale) | ... | ... (move) | ... |
+| Ahmed | Office chair spins (rotate) | Whiteboard (shakes, tilts) | Flask liquid changes colour (colour) | Lab stool (slides by itself) |
+| Kirolos | Server rack door slides open (move) | Trash bin (wobbles, tips) | Pill bottle grows huge (scale) | Anatomy skeleton (sways, head turns) |
+| Mina | PC monitor turns on (colour) | Ceiling projector (turns on, swings) | Centrifuge spins (rotate) | Medicine cabinet (doors rattle) |
+| Youssef | Stack of exam papers grows (scale) | Bookshelf (rattles) | Fume hood glass slides up (move) | Periodic table poster (tilts, falls) |
 
 For each of your models:
 - [ ] Textured, placed so the room looks realistic.
@@ -75,4 +77,6 @@ Write where each model, texture and sound came from (free licenses only, e.g. CC
 | Asset | File | Added by | Source URL | License |
 | --- | --- | --- | --- | --- |
 | Player |  | Kirolos |  |  |
+| Anatomy skeleton ("Free low-poly PBR / BSDF textured human skeleton" by AaronJOlson) | `assets/models/scene2/skeleton.glb` | Ahmed | https://sketchfab.com/3d-models/free-low-poly-pbr-bsdf-textured-human-skeleton-d0c9919aec004fd39d65ce7a7960969b | CC-BY 4.0 |
+| Anatomy torso ("Lungs" by lhc206) | `assets/models/scene2/anatomy_torso.glb` | Ahmed | https://sketchfab.com/3d-models/lungs-c800e43598574754b2e1a2811fa766da | CC-BY 4.0 |
 |  |  |  |  |  |

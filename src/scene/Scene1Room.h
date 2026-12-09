@@ -4,18 +4,22 @@
 #include "core/Transform.h"
 #include "scene/RoomBounds.h"
 
+#include <vector>
+
 class Scene1Room
 {
 public:
     Scene1Room();
 
-    void draw(const Shader& shader) const;
-    RoomBounds walkableBounds() const;
+    void draw(const Shader& shader, bool showCeiling = true) const;
+    std::vector<RoomBounds> walkableAreas() const;
+
+    Transform labChairTransform;
 
 private:
-    static constexpr float halfSize = 10.0f;
-    static constexpr float wallClearance = 0.5f;
-
     Model room;
+    Model ceiling;
+    Model labFurniture;
+    Model labChair;
     Transform roomTransform;
 };

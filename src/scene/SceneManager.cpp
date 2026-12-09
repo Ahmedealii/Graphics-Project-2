@@ -29,9 +29,9 @@ void SceneManager::draw(const Shader& shader) const
         scene2Room.draw(shader);
 }
 
-RoomBounds SceneManager::walkableBounds() const
+std::vector<RoomBounds> SceneManager::walkableAreas() const
 {
     if (currentScene == SceneId::Scene1)
-        return scene1Room.walkableBounds();
-    return scene2Room.walkableBounds();
+        return scene1Room.walkableAreas();
+    return scene2Room.walkableAreas();
 }

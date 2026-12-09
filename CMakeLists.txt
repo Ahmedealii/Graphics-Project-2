@@ -47,11 +47,11 @@ FetchContent_Declare(miniaudio
 
 FetchContent_MakeAvailable(glfw glm stb assimp miniaudio)
 
-add_library(glad STATIC external/glad/src/glad.c "src/interaction/InteractiveObject.h" "src/interaction/InteractiveObject.cpp" "src/interaction/InteractionManager.h" "src/interaction/InteractionManager.cpp" "src/scene/Scene2Room.h" "src/scene/Scene2Room.cpp" "src/scene/SceneManager.cpp" "src/horror/HorrorMode.h" "src/horror/HorrorMode.cpp")
+add_library(glad STATIC external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
 file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS src/*.cpp)
-add_executable(WorldNavigation ${GAME_SOURCES} "src/interaction/InteractiveObject.h" "src/interaction/InteractiveObject.cpp" "src/interaction/InteractionManager.h" "src/interaction/InteractionManager.cpp" "src/scene/Scene2Room.h" "src/scene/Scene2Room.cpp" "src/scene/SceneManager.cpp" "src/horror/HorrorMode.h" "src/horror/HorrorMode.cpp")
+add_executable(WorldNavigation ${GAME_SOURCES})
 target_include_directories(WorldNavigation PRIVATE src ${stb_SOURCE_DIR} ${miniaudio_SOURCE_DIR})
 target_link_libraries(WorldNavigation PRIVATE glad glfw glm::glm assimp)
 target_compile_definitions(WorldNavigation PRIVATE PROJECT_ROOT="${CMAKE_SOURCE_DIR}")

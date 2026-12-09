@@ -1,0 +1,87 @@
+newmtl floor
+map_Kd floor_grey.png
+
+newmtl wall
+map_Kd lab_wall_tall.png
+
+newmtl skirting
+map_Kd ../scene1/lab_skirting.png
+
+newmtl bench_white
+map_Kd bench_white.png
+
+newmtl bench_cabinet
+map_Kd bench_cabinet.png
+
+newmtl countertop
+map_Kd countertop.png
+
+newmtl splash_tiles
+map_Kd splash_tiles.png
+
+newmtl glass
+map_Kd glass.png
+
+newmtl bracket_blue
+map_Kd bracket_blue.png
+
+newmtl handle_grey
+map_Kd handle_grey.png
+
+newmtl socket
+map_Kd socket.png
+
+newmtl steel
+map_Kd ../scene1/steel.png
+
+newmtl knob_yellow
+map_Kd knob_yellow.png
+
+newmtl knob_green
+map_Kd knob_green.png
+
+newmtl wood_seat
+map_Kd wood_seat.png
+
+newmtl black_metal
+map_Kd black_metal.png
+
+newmtl black
+map_Kd black.png
+
+newmtl door
+map_Kd ../scene1/door.png
+
+newmtl door_frame
+map_Kd ../scene1/door_frame.png
+
+newmtl led_clock
+map_Kd led_clock.png
+
+newmtl fixture_white
+map_Kd ../scene1/fixture_white.png
+
+newmtl screen
+map_Kd screen.png
+
+newmtl fire_red
+map_Kd ../scene1/fire_red.png
+
+newmtl emergency_box
+map_Kd emergency_box.png
+
+newmtl window_glass
+map_Kd window_glass.png
+
+newmtl blinds
+map_Kd ../scene1/blinds.png
+
+newmtl blind_bar
+map_Kd ../scene1/blind_bar.png
+
+newmtl grey_drawers
+map_Kd grey_drawers.png
+
+newmtl grey_metal
+map_Kd grey_metal.png
+

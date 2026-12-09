@@ -28,3 +28,6 @@ Thumbs.db
 *.zip
 *.mp4
 *.mkv
+assets/models/scene2/downloads/
+__pycache__/
+walkthrough/
