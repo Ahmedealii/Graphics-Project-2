@@ -17,9 +17,9 @@ void InteractiveObject::setBaseTransform(const Transform& base)
         transform = baseTransform;
 }
 
-bool InteractiveObject::canTrigger(const glm::vec3& playerPosition, const glm::vec3& playerForward) const
+bool InteractiveObject::canTrigger(int activeSceneId, const glm::vec3& playerPosition, const glm::vec3& playerForward) const
 {
-    if (animating)
+    if (animating || config.sceneId != activeSceneId)
         return false;
 
     glm::vec3 toObject = config.position - playerPosition;
@@ -69,17 +69,19 @@ void InteractiveObject::reset()
     animating = false;
     elapsedTime = 0.0f;
     transform = baseTransform;
+    if (config.onCustomReset)
+        config.onCustomReset();
 }
 
 void InteractiveObject::applyAnimation(float progress)
 {
     float pulse = std::sin(progress * 3.14159265f);
     if (config.animationType == InteractionAnimationType::Scale)
-    {
         transform.scale = glm::mix(baseTransform.scale, config.targetScale, pulse);
-    }
-    else
-    {
+    else if (config.animationType == InteractionAnimationType::Move)
         transform.position = baseTransform.position + config.moveOffset * pulse;
-    }
+    else if (config.animationType == InteractionAnimationType::Rotate)
+        transform.rotationDegrees = baseTransform.rotationDegrees + config.rotationOffset * progress;
+    else if (config.onCustomUpdate)
+        config.onCustomUpdate(progress);
 }

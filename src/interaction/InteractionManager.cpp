@@ -13,6 +13,7 @@ void InteractionManager::clear()
 }
 
 void InteractionManager::handleInput(const Input& input,
+    int activeSceneId,
     const glm::vec3& playerPosition,
     const glm::vec3& playerForward,
     const CameraFlyCallback& onCameraFly)
@@ -20,7 +21,7 @@ void InteractionManager::handleInput(const Input& input,
     if (!input.wasPressed(GLFW_KEY_E))
         return;
 
-    for (InteractiveObject& item : items)
+    for (const InteractiveObject& item : items)
     {
         if (item.isAnimating())
             return;
@@ -28,7 +29,7 @@ void InteractionManager::handleInput(const Input& input,
 
     for (InteractiveObject& item : items)
     {
-        if (item.canTrigger(playerPosition, playerForward))
+        if (item.canTrigger(activeSceneId, playerPosition, playerForward))
         {
             item.trigger();
             if (onCameraFly)
