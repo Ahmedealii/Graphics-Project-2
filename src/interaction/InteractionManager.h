@@ -18,6 +18,7 @@ public:
     void clear();
 
     void handleInput(const Input& input,
+        int activeSceneId,
         const glm::vec3& playerPosition,
         const glm::vec3& playerForward,
         const CameraFlyCallback& onCameraFly);

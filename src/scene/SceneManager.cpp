@@ -21,12 +21,12 @@ bool SceneManager::switchTo(SceneId targetScene, Audio& audio)
     return true;
 }
 
-void SceneManager::draw(const Shader& shader) const
+void SceneManager::draw(const Shader& shader, bool showCeiling) const
 {
     if (currentScene == SceneId::Scene1)
-        scene1Room.draw(shader);
+        scene1Room.draw(shader, showCeiling);
     else
-        scene2Room.draw(shader);
+        scene2Room.draw(shader, showCeiling);
 }
 
 std::vector<RoomBounds> SceneManager::walkableAreas() const

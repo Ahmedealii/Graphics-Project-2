@@ -21,9 +21,14 @@ public:
     bool handleInput(const Input& input, Audio& audio);
     bool switchTo(SceneId targetScene, Audio& audio);
 
-    void draw(const Shader& shader) const;
+    void draw(const Shader& shader, bool showCeiling = true) const;
     std::vector<RoomBounds> walkableAreas() const;
     SceneId activeScene() const { return currentScene; }
+
+    Scene1Room& scene1() { return scene1Room; }
+    Scene2Room& scene2() { return scene2Room; }
+    const Scene1Room& scene1() const { return scene1Room; }
+    const Scene2Room& scene2() const { return scene2Room; }
 
 private:
     SceneId currentScene = SceneId::Scene1;
