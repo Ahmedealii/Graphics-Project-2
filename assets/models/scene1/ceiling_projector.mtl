@@ -1,0 +1,9 @@
+newmtl mina_proj_mount
+map_Kd mina_proj_mount.png
+
+newmtl mina_proj_body
+map_Kd mina_proj_body.png
+
+newmtl mina_proj_lens
+map_Kd mina_proj_lens.png
+
