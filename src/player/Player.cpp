@@ -33,10 +33,12 @@ void Player::resetForScene(SceneId scene)
     walkBlend = 0.0f;
 }
 
-void Player::update(const Input& input, float deltaTime, const std::vector<RoomBounds>& walkableAreas, Audio& audio, bool screenRelativeMove)
+void Player::update(const Input& input, float deltaTime, const std::vector<RoomBounds>& walkableAreas, Audio& audio, std::optional<glm::vec3> screenForward)
 {
-    const float turnSpeed = 95.0f;
-    const float pitchSpeed = 65.0f;
+    const float turnSpeed = 130.0f;
+    const float pitchSpeed = 80.0f;
+    const float mouseSensitivity = 0.12f;
+    const float maxPitch = 60.0f;
     const float moveSpeed = 3.2f;
 
     if (input.isHeld(GLFW_KEY_LEFT))
@@ -44,9 +46,14 @@ void Player::update(const Input& input, float deltaTime, const std::vector<RoomB
     if (input.isHeld(GLFW_KEY_RIGHT))
         yawDegrees += turnSpeed * deltaTime;
     if (input.isHeld(GLFW_KEY_UP))
-        pitchDegrees = std::min(60.0f, pitchDegrees + pitchSpeed * deltaTime);
+        pitchDegrees += pitchSpeed * deltaTime;
     if (input.isHeld(GLFW_KEY_DOWN))
-        pitchDegrees = std::max(-60.0f, pitchDegrees - pitchSpeed * deltaTime);
+        pitchDegrees -= pitchSpeed * deltaTime;
+
+    yawDegrees += input.mouseDeltaX() * mouseSensitivity;
+    pitchDegrees -= input.mouseDeltaY() * mouseSensitivity;
+    pitchDegrees = std::clamp(pitchDegrees, -maxPitch, maxPitch);
+    yawDegrees = std::remainder(yawDegrees, 360.0f);
 
     float forwardInput = (input.isHeld(GLFW_KEY_W) ? 1.0f : 0.0f) - (input.isHeld(GLFW_KEY_S) ? 1.0f : 0.0f);
     float rightInput = (input.isHeld(GLFW_KEY_D) ? 1.0f : 0.0f) - (input.isHeld(GLFW_KEY_A) ? 1.0f : 0.0f);
@@ -59,15 +66,18 @@ void Player::update(const Input& input, float deltaTime, const std::vector<RoomB
 
     if (forwardInput != 0.0f || rightInput != 0.0f)
     {
-        glm::vec3 moveDir = screenRelativeMove
-            ? glm::vec3(rightInput, 0.0f, -forwardInput)
-            : (horizontalForward() * forwardInput + rightVector() * rightInput);
+        glm::vec3 moveDir = horizontalForward() * forwardInput + rightVector() * rightInput;
+        if (screenForward)
+        {
+            glm::vec3 screenRight = glm::cross(*screenForward, glm::vec3(0.0f, 1.0f, 0.0f));
+            moveDir = *screenForward * forwardInput + screenRight * rightInput;
+        }
         float length = glm::length(moveDir);
         if (length > 0.0001f)
             moveDir /= length;
 
-        if (screenRelativeMove)
-            yawDegrees = glm::degrees(std::atan2(moveDir.z, moveDir.x));
+        if (screenForward)
+            turnBodyToward(moveDir, deltaTime);
 
         glm::vec3 delta = moveDir * moveSpeed * deltaTime;
 
@@ -144,6 +154,15 @@ void Player::drawLimb(const Shader& shader, const Model& limb, float pivotY, flo
     transform.rotationDegrees.y = -yawDegrees;
     transform.rotationDegrees.z = swingDegrees;
     limb.draw(shader, transform, RenderPass::Solid);
+}
+
+void Player::turnBodyToward(const glm::vec3& direction, float deltaTime)
+{
+    const float bodyTurnSpeed = 540.0f;
+    float targetYaw = glm::degrees(std::atan2(direction.z, direction.x));
+    float difference = std::remainder(targetYaw - yawDegrees, 360.0f);
+    float maxStep = bodyTurnSpeed * deltaTime;
+    yawDegrees += std::clamp(difference, -maxStep, maxStep);
 }
 
 glm::vec3 Player::horizontalForward() const

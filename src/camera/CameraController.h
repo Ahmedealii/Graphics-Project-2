@@ -7,6 +7,9 @@
 
 #include <glm/glm.hpp>
 
+#include <optional>
+#include <vector>
+
 class CameraController
 {
 public:
@@ -22,8 +25,9 @@ public:
     bool isFlying() const { return flyActive || returning; }
     bool isFirstPerson() const;
 
-    glm::mat4 viewMatrix(const Player& player, SceneId activeScene) const;
+    glm::mat4 viewMatrix(const Player& player, SceneId activeScene, const std::vector<RoomBounds>& walkableAreas) const;
     ViewButton currentViewMode() const { return viewMode; }
+    std::optional<glm::vec3> screenMoveForward() const;
     glm::vec4 roomClipPlane(SceneId activeScene) const;
 
 private:
@@ -39,5 +43,5 @@ private:
     glm::vec3 flyTargetPos{0.0f};
     glm::vec3 flyLookTarget{0.0f};
 
-    void baseCameraFor(const Player& player, SceneId activeScene, glm::vec3& outPos, glm::vec3& outTarget, glm::vec3& outUp) const;
+    void baseCameraFor(const Player& player, SceneId activeScene, const std::vector<RoomBounds>& walkableAreas, glm::vec3& outPos, glm::vec3& outTarget, glm::vec3& outUp) const;
 };

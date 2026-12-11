@@ -13,6 +13,40 @@ namespace
         float t = std::clamp(elapsed / std::max(duration, 0.001f), 0.0f, 1.0f);
         return t * t * (3.0f - 2.0f * t);
     }
+
+    bool insideWithMargin(const std::vector<RoomBounds>& areas, const glm::vec3& point, float margin)
+    {
+        for (const RoomBounds& area : areas)
+            if (point.x >= area.minX - margin && point.x <= area.maxX + margin && point.z >= area.minZ - margin && point.z <= area.maxZ + margin)
+                return true;
+        return false;
+    }
+
+    glm::vec3 pullCameraOutOfWalls(const glm::vec3& pivot, const glm::vec3& desired, const std::vector<RoomBounds>& areas)
+    {
+        const int steps = 30;
+        const float wallMargin = 0.2f;
+        glm::vec3 lastFree = pivot;
+        for (int step = 1; step <= steps; ++step)
+        {
+            glm::vec3 point = glm::mix(pivot, desired, float(step) / steps);
+            if (!insideWithMargin(areas, point, wallMargin))
+                break;
+            lastFree = point;
+        }
+        return lastFree;
+    }
+}
+
+std::optional<glm::vec3> CameraController::screenMoveForward() const
+{
+    if (viewMode == ViewButton::Top)
+        return glm::vec3(0.0f, 0.0f, -1.0f);
+    if (viewMode == ViewButton::Front)
+        return glm::vec3(0.0f, 0.0f, 1.0f);
+    if (viewMode == ViewButton::Side)
+        return glm::vec3(1.0f, 0.0f, 0.0f);
+    return std::nullopt;
 }
 
 void CameraController::handleViewButtonPress(ViewButton pressed, ViewButtons& uiButtons)
@@ -119,12 +153,12 @@ glm::vec4 CameraController::roomClipPlane(SceneId activeScene) const
     return glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
 }
 
-glm::mat4 CameraController::viewMatrix(const Player& player, SceneId activeScene) const
+glm::mat4 CameraController::viewMatrix(const Player& player, SceneId activeScene, const std::vector<RoomBounds>& walkableAreas) const
 {
     glm::vec3 camPos;
     glm::vec3 camTarget;
     glm::vec3 camUp;
-    baseCameraFor(player, activeScene, camPos, camTarget, camUp);
+    baseCameraFor(player, activeScene, walkableAreas, camPos, camTarget, camUp);
 
     if (flyActive)
     {
@@ -154,7 +188,7 @@ glm::mat4 CameraController::viewMatrix(const Player& player, SceneId activeScene
     return glm::lookAt(camPos, camTarget, camUp);
 }
 
-void CameraController::baseCameraFor(const Player& player, SceneId activeScene, glm::vec3& outPos, glm::vec3& outTarget, glm::vec3& outUp) const
+void CameraController::baseCameraFor(const Player& player, SceneId activeScene, const std::vector<RoomBounds>& walkableAreas, glm::vec3& outPos, glm::vec3& outTarget, glm::vec3& outUp) const
 {
     if (viewMode == ViewButton::Top)
     {
@@ -213,7 +247,8 @@ void CameraController::baseCameraFor(const Player& player, SceneId activeScene, 
     else
     {
         glm::vec3 forward = player.horizontalForward();
-        outPos = player.position() + glm::vec3(0.0f, 1.85f, 0.0f) - forward * 2.1f;
+        glm::vec3 pivot = player.position() + glm::vec3(0.0f, 1.85f, 0.0f);
+        outPos = pullCameraOutOfWalls(pivot, pivot - forward * 2.1f, walkableAreas);
         outTarget = player.position() + glm::vec3(0.0f, 1.35f, 0.0f) + forward * 1.4f
             + glm::vec3(0.0f, std::sin(glm::radians(player.pitch())) * 0.8f, 0.0f);
     }
