@@ -1,0 +1,6 @@
+newmtl k_jeans
+map_Kd k_jeans.png
+
+newmtl k_shoes
+map_Kd k_shoes.png
+

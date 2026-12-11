@@ -1,0 +1,170 @@
+#include "player/Player.h"
+
+#include <GLFW/glfw3.h>
+#include <glm/gtc/matrix_transform.hpp>
+
+#include <algorithm>
+#include <cmath>
+
+Player::Player()
+    : torsoModel("assets/models/player/student_torso.obj"),
+    leftLegModel("assets/models/player/student_left_leg.obj"),
+    rightLegModel("assets/models/player/student_right_leg.obj"),
+    leftArmModel("assets/models/player/student_left_arm.obj"),
+    rightArmModel("assets/models/player/student_right_arm.obj")
+{
+    resetForScene(SceneId::Scene1);
+}
+
+void Player::resetForScene(SceneId scene)
+{
+    if (scene == SceneId::Scene1)
+    {
+        playerPos = glm::vec3(-7.3f, 0.0f, 0.0f);
+        yawDegrees = 0.0f;
+    }
+    else
+    {
+        playerPos = glm::vec3(0.0f, 0.0f, -5.5f);
+        yawDegrees = 90.0f;
+    }
+    pitchDegrees = 0.0f;
+    walkPhase = 0.0f;
+    walkBlend = 0.0f;
+}
+
+void Player::update(const Input& input, float deltaTime, const std::vector<RoomBounds>& walkableAreas, Audio& audio, bool screenRelativeMove)
+{
+    const float turnSpeed = 95.0f;
+    const float pitchSpeed = 65.0f;
+    const float moveSpeed = 3.2f;
+
+    if (input.isHeld(GLFW_KEY_LEFT))
+        yawDegrees -= turnSpeed * deltaTime;
+    if (input.isHeld(GLFW_KEY_RIGHT))
+        yawDegrees += turnSpeed * deltaTime;
+    if (input.isHeld(GLFW_KEY_UP))
+        pitchDegrees = std::min(60.0f, pitchDegrees + pitchSpeed * deltaTime);
+    if (input.isHeld(GLFW_KEY_DOWN))
+        pitchDegrees = std::max(-60.0f, pitchDegrees - pitchSpeed * deltaTime);
+
+    float forwardInput = (input.isHeld(GLFW_KEY_W) ? 1.0f : 0.0f) - (input.isHeld(GLFW_KEY_S) ? 1.0f : 0.0f);
+    float rightInput = (input.isHeld(GLFW_KEY_D) ? 1.0f : 0.0f) - (input.isHeld(GLFW_KEY_A) ? 1.0f : 0.0f);
+
+    stepSoundTimer = std::max(0.0f, stepSoundTimer - deltaTime);
+    bumpSoundTimer = std::max(0.0f, bumpSoundTimer - deltaTime);
+
+    bool moved = false;
+    bool blocked = false;
+
+    if (forwardInput != 0.0f || rightInput != 0.0f)
+    {
+        glm::vec3 moveDir = screenRelativeMove
+            ? glm::vec3(rightInput, 0.0f, -forwardInput)
+            : (horizontalForward() * forwardInput + rightVector() * rightInput);
+        float length = glm::length(moveDir);
+        if (length > 0.0001f)
+            moveDir /= length;
+
+        if (screenRelativeMove)
+            yawDegrees = glm::degrees(std::atan2(moveDir.z, moveDir.x));
+
+        glm::vec3 delta = moveDir * moveSpeed * deltaTime;
+
+        if (std::abs(delta.x) > 0.00001f)
+        {
+            if (isInsideAny(walkableAreas, playerPos.x + delta.x, playerPos.z))
+            {
+                playerPos.x += delta.x;
+                moved = true;
+            }
+            else
+            {
+                blocked = true;
+            }
+        }
+
+        if (std::abs(delta.z) > 0.00001f)
+        {
+            if (isInsideAny(walkableAreas, playerPos.x, playerPos.z + delta.z))
+            {
+                playerPos.z += delta.z;
+                moved = true;
+            }
+            else
+            {
+                blocked = true;
+            }
+        }
+    }
+
+    if (moved)
+    {
+        walkPhase += deltaTime * 9.5f;
+        walkBlend = std::min(1.0f, walkBlend + deltaTime * 8.0f);
+    }
+    else
+    {
+        walkBlend = std::max(0.0f, walkBlend - deltaTime * 8.0f);
+        if (walkBlend == 0.0f)
+            walkPhase = 0.0f;
+    }
+
+    if (moved && stepSoundTimer <= 0.0f)
+    {
+        audio.playSound("footsteps.mp3");
+        stepSoundTimer = 0.36f;
+    }
+
+    if (blocked && bumpSoundTimer <= 0.0f)
+    {
+        audio.playSound("boundary_bump.mp3");
+        bumpSoundTimer = 0.45f;
+    }
+}
+
+void Player::draw(const Shader& shader) const
+{
+    Transform torsoTransform;
+    torsoTransform.position = playerPos;
+    torsoTransform.rotationDegrees.y = -yawDegrees;
+    torsoModel.draw(shader, torsoTransform, RenderPass::Solid);
+
+    float swing = std::sin(walkPhase) * 32.0f * walkBlend;
+    drawLimb(shader, leftLegModel, 0.85f, -0.085f, swing);
+    drawLimb(shader, rightLegModel, 0.85f, 0.085f, -swing);
+    drawLimb(shader, leftArmModel, 1.40f, -0.22f, -swing * 0.85f);
+    drawLimb(shader, rightArmModel, 1.40f, 0.22f, swing * 0.85f);
+}
+
+void Player::drawLimb(const Shader& shader, const Model& limb, float pivotY, float pivotZ, float swingDegrees) const
+{
+    Transform transform;
+    transform.position = playerPos + glm::vec3(0.0f, pivotY, 0.0f) + rightVector() * pivotZ;
+    transform.rotationDegrees.y = -yawDegrees;
+    transform.rotationDegrees.z = swingDegrees;
+    limb.draw(shader, transform, RenderPass::Solid);
+}
+
+glm::vec3 Player::horizontalForward() const
+{
+    float yawRad = glm::radians(yawDegrees);
+    return glm::normalize(glm::vec3(std::cos(yawRad), 0.0f, std::sin(yawRad)));
+}
+
+glm::vec3 Player::rightVector() const
+{
+    float yawRad = glm::radians(yawDegrees);
+    return glm::normalize(glm::vec3(-std::sin(yawRad), 0.0f, std::cos(yawRad)));
+}
+
+glm::vec3 Player::lookDirection() const
+{
+    float yawRad = glm::radians(yawDegrees);
+    float pitchRad = glm::radians(pitchDegrees);
+    float cosPitch = std::cos(pitchRad);
+    return glm::normalize(glm::vec3(
+        cosPitch * std::cos(yawRad),
+        std::sin(pitchRad),
+        cosPitch * std::sin(yawRad)));
+}

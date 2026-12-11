@@ -1,0 +1,9 @@
+newmtl k_pill_amber
+map_Kd k_pill_amber.png
+
+newmtl k_pill_label
+map_Kd k_pill_label.png
+
+newmtl k_pill_cap
+map_Kd k_pill_cap.png
+

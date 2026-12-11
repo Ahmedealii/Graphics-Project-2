@@ -1,4 +1,5 @@
 #include "scene/Scene1Room.h"
+#include "core/Shader.h"
 
 namespace
 {
@@ -14,18 +15,41 @@ Scene1Room::Scene1Room()
     : room("assets/models/scene1/room.obj"),
       ceiling("assets/models/scene1/ceiling.obj"),
       labFurniture("assets/models/scene1/lab_furniture.obj"),
-      labChair("assets/models/scene1/lab_chair.obj")
+      labChair("assets/models/scene1/lab_chair.obj"),
+      pcMonitor("assets/models/scene1/pc_monitor.obj"),
+      ceilingProjector("assets/models/scene1/ceiling_projector.obj"),
+      serverRack("assets/models/scene1/server_rack.obj"),
+      serverRackDoor("assets/models/scene1/server_rack_door.obj"),
+      trashBin("assets/models/scene1/trash_bin.obj")
 {
     labChairTransform.position = {1.35f, 0.0f, -4.42f};
+    pcMonitorTransform.position = {-1.35f, 0.74f, -3.63f};
+    ceilingProjectorTransform.position = {0.0f, 2.8f, -5.2f};
+    serverRackTransform.position = {-4.60f, 0.0f, -2.25f};
+    serverRackDoorTransform.position = {-4.60f, 0.0f, -2.25f};
+    trashBinTransform.position = {-3.2f, 0.0f, -1.0f};
 }
 
 void Scene1Room::draw(const Shader& shader, bool showCeiling) const
 {
+    shader.setVec3("emissiveColor", glm::vec3(0.0f));
     room.draw(shader, roomTransform, RenderPass::Solid);
     if (showCeiling)
+    {
         ceiling.draw(shader, roomTransform, RenderPass::Solid);
+        shader.setVec3("emissiveColor", ceilingProjectorEmissive);
+        ceilingProjector.draw(shader, ceilingProjectorTransform, RenderPass::Solid);
+        shader.setVec3("emissiveColor", glm::vec3(0.0f));
+    }
     labFurniture.draw(shader, roomTransform, RenderPass::Solid);
     labChair.draw(shader, labChairTransform, RenderPass::Solid);
+    serverRack.draw(shader, serverRackTransform, RenderPass::Solid);
+    serverRackDoor.draw(shader, serverRackDoorTransform, RenderPass::Solid);
+    trashBin.draw(shader, trashBinTransform, RenderPass::Solid);
+
+    shader.setVec3("emissiveColor", pcMonitorEmissive);
+    pcMonitor.draw(shader, pcMonitorTransform, RenderPass::Solid);
+    shader.setVec3("emissiveColor", glm::vec3(0.0f));
 
     beginGlassPass();
     room.draw(shader, roomTransform, RenderPass::Glass);
