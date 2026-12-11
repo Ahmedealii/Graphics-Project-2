@@ -1,0 +1,30 @@
+newmtl bench_white
+map_Kd bench_white.png
+
+newmtl bench_cabinet
+map_Kd bench_cabinet.png
+
+newmtl handle_grey
+map_Kd handle_grey.png
+
+newmtl countertop
+map_Kd countertop.png
+
+newmtl hood_white
+map_Kd hood_white.png
+
+newmtl hood_interior
+map_Kd hood_interior.png
+
+newmtl hood_label
+map_Kd hood_label.png
+
+newmtl steel
+map_Kd ../scene1/steel.png
+
+newmtl glass
+map_Kd glass.png
+
+newmtl liquid_white
+map_Kd liquid_white.png
+

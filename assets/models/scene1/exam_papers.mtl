@@ -1,0 +1,9 @@
+newmtl paper_stack
+map_Kd paper_stack.png
+
+newmtl exam_paper
+map_Kd exam_paper.png
+
+newmtl steel
+map_Kd steel.png
+

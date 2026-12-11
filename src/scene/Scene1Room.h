@@ -15,6 +15,7 @@ public:
 
     void draw(const Shader& shader, bool showCeiling = true) const;
     std::vector<RoomBounds> walkableAreas() const;
+    std::vector<RoomBounds> roomInteriors() const;
 
     Transform labChairTransform;
     Transform pcMonitorTransform;
@@ -24,6 +25,9 @@ public:
     Transform serverRackTransform;
     Transform serverRackDoorTransform;
     Transform trashBinTransform;
+    Transform whiteboardTransform;
+    Transform examPapersTransform;
+    Transform bookshelfTransform;
 
 private:
     Model room;
@@ -35,5 +39,8 @@ private:
     Model serverRack;
     Model serverRackDoor;
     Model trashBin;
+    Model whiteboard;
+    Model examPapers;
+    Model bookshelf;
     Transform roomTransform;
 };

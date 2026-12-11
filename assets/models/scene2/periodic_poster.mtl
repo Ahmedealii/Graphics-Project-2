@@ -1,0 +1,9 @@
+newmtl periodic_table
+map_Kd periodic_table.png
+
+newmtl plastic_white
+map_Kd plastic_white.png
+
+newmtl steel
+map_Kd ../scene1/steel.png
+

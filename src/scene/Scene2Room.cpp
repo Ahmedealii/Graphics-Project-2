@@ -1,4 +1,5 @@
 #include "scene/Scene2Room.h"
+#include "core/Shader.h"
 
 namespace
 {
@@ -19,7 +20,11 @@ Scene2Room::Scene2Room()
       anatomyTorso("assets/models/scene2/anatomy_torso.glb"),
       centrifuge("assets/models/scene2/centrifuge.obj"),
       medicineCabinet("assets/models/scene2/medicine_cabinet.obj"),
-      pillBottle("assets/models/scene2/pill_bottle.obj")
+      pillBottle("assets/models/scene2/pill_bottle.obj"),
+      flaskLiquid("assets/models/scene2/flask_liquid.obj"),
+      fumeHood("assets/models/scene2/fume_hood.obj"),
+      fumeHoodSash("assets/models/scene2/fume_hood_sash.obj"),
+      periodicPoster("assets/models/scene2/periodic_poster.obj")
 {
     flaskStandTransform.position = {-3.15f, counterHeight, 1.4f};
     benchClutterTransform.position = {-3.5f, counterHeight, -1.2f};
@@ -38,6 +43,10 @@ Scene2Room::Scene2Room()
     medicineCabinetTransform.position = {1.8f, 1.45f, 6.82f};
     medicineCabinetTransform.rotationDegrees.y = 180.0f;
     pillBottleTransform.position = {-3.15f, counterHeight, -3.2f};
+    fumeHoodTransform.position = {-3.5f, 0.0f, -5.65f};
+    fumeHoodTransform.rotationDegrees.y = 90.0f;
+    fumeHoodSashTransform = fumeHoodTransform;
+    periodicPosterTransform.position = {2.65f, 2.25f, -7.0f};
 }
 
 void Scene2Room::draw(const Shader& shader, bool showCeiling) const
@@ -64,6 +73,13 @@ void Scene2Room::drawPass(const Shader& shader, bool showCeiling, RenderPass pas
     centrifuge.draw(shader, centrifugeTransform, pass);
     medicineCabinet.draw(shader, medicineCabinetTransform, pass);
     pillBottle.draw(shader, pillBottleTransform, pass);
+    fumeHood.draw(shader, fumeHoodTransform, pass);
+    fumeHoodSash.draw(shader, fumeHoodSashTransform, pass);
+    periodicPoster.draw(shader, periodicPosterTransform, pass);
+
+    shader.setVec3("emissiveColor", flaskLiquidEmissive);
+    flaskLiquid.draw(shader, flaskStandTransform, pass);
+    shader.setVec3("emissiveColor", glm::vec3(0.0f));
 }
 
 std::vector<RoomBounds> Scene2Room::walkableAreas() const
@@ -71,6 +87,12 @@ std::vector<RoomBounds> Scene2Room::walkableAreas() const
     float aisle = 3.5f - 0.75f - playerRadius;
     float wall = 3.5f - playerRadius;
     RoomBounds centralAisle = {-aisle, aisle, -7.0f + playerRadius, 7.0f - playerRadius};
-    RoomBounds frontArea = {-wall, wall, -7.0f + playerRadius, -4.8f - playerRadius};
+    float fumeHoodFront = -3.5f + 0.8f + playerRadius;
+    RoomBounds frontArea = {fumeHoodFront, wall, -7.0f + playerRadius, -4.8f - playerRadius};
     return {centralAisle, frontArea};
+}
+
+std::vector<RoomBounds> Scene2Room::roomInteriors() const
+{
+    return {{-3.5f, 3.5f, -7.0f, 7.0f}};
 }

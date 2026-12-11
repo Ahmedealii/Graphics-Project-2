@@ -66,6 +66,10 @@ MATERIALS = {
     "strip_yellow": "strip_yellow.png",
     "strip_purple": "strip_purple.png",
     "cardboard": "cardboard.png",
+    "hood_white": "hood_white.png",
+    "hood_interior": "hood_interior.png",
+    "hood_label": "hood_label.png",
+    "periodic_table": "periodic_table.png",
 }
 
 
@@ -243,6 +247,74 @@ def make_textures():
     write_png(OUT, "strip_yellow.png", 8, 8, flat((226, 196, 40)))
     write_png(OUT, "strip_purple.png", 8, 8, flat((110, 60, 150)))
     write_png(OUT, "cardboard.png", 64, 64, cardboard)
+    make_prop_textures(noise, flat)
+
+
+def make_prop_textures(noise, flat):
+    def hood_label(x, y):
+        if 6 <= x <= 120 and 6 <= y <= 25:
+            if draw_text(FONT, "CHEMICAL", 32, 11, x, y, 2):
+                return (250, 250, 250)
+            return (196, 40, 36)
+        return shade((236, 238, 238), noise.fbm(x / 12, y / 12) * 3)
+
+    families = {
+        "alkali": (232, 120, 100), "earth": (240, 190, 110), "transition": (240, 214, 150),
+        "post": (180, 210, 170), "metalloid": (150, 200, 190), "nonmetal": (140, 190, 230),
+        "halogen": (200, 170, 230), "noble": (230, 160, 200), "rare": (210, 200, 230), "empty": None,
+    }
+
+    def family(row, column):
+        if row == 0:
+            return "nonmetal" if column == 0 else ("noble" if column == 17 else "empty")
+        if row in (1, 2) and 2 <= column <= 11:
+            return "empty"
+        if row >= 7:
+            return "rare" if 2 <= column <= 16 else "empty"
+        if column == 0:
+            return "alkali"
+        if column == 1:
+            return "earth"
+        if 2 <= column <= 11:
+            return "transition"
+        if column == 17:
+            return "noble"
+        if column == 16:
+            return "halogen"
+        boundary = column - 11
+        if row + 1 < boundary:
+            return "nonmetal"
+        if row + 1 == boundary:
+            return "metalloid"
+        return "post"
+
+    def periodic_table(x, y):
+        border = min(x, y, 287 - x, 191 - y)
+        if border < 5:
+            return (40, 60, 110)
+        if y > 166:
+            return (40, 60, 110) if not (18 <= x <= 270 and 176 <= y <= 180) else (230, 230, 236)
+        cell = 15
+        column = (x - 9) // cell
+        depth = 160 - y
+        if 7 * cell <= depth < 7 * cell + 8:
+            return (246, 246, 242)
+        offset = 0 if depth < 7 * cell else 8
+        row_from_top = (depth - offset) // cell
+        if 0 <= column < 18 and 0 <= row_from_top < 9 and 160 - y - offset >= 0:
+            name = family(row_from_top, column)
+            color = families[name]
+            local_x, local_y = (x - 9) % cell, (160 - y - offset) % cell
+            if color and local_x > 0 and local_y > 0:
+                if 4 <= local_x <= 10 and 5 <= local_y <= 9:
+                    return shade(color, -90)
+                return color
+        return (246, 246, 242)
+
+    write_png(OUT, "hood_white.png", 32, 32, flat((232, 234, 234), 3))
+    write_png(OUT, "hood_interior.png", 64, 64, flat((196, 200, 202), 4, 16))
+    write_png(OUT, "hood_label.png", 128, 32, hood_label)
+    write_png(OUT, "periodic_table.png", 288, 192, periodic_table)
 
 
 def wall_point(normal, along, out, y):
@@ -447,9 +519,76 @@ def build_flask_stand():
     obj.box("fire_red", (0.022, 0.248, -0.004), (0.042, 0.262, 0.004))
     body = [(0.005, 0.262), (0.012, 0.272), (0.03, 0.3), (0.045, 0.34), (0.05, 0.37), (0.046, 0.4), (0.032, 0.425), (0.011, 0.44), (0.009, 0.465)]
     obj.lathe("glass", (0, 0, 0), body, segments=24, cap_bottom=False)
+    obj.cylinder("plastic_white", (0, 0.462, 0), (0, 0.49, 0), 0.011, segments=12)
+    obj.save()
+
+
+def build_flask_liquid():
+    obj = ObjWriter(OUT, "flask_liquid", MATERIALS)
     liquid = [(0.004, 0.27), (0.011, 0.275), (0.028, 0.302), (0.042, 0.34), (0.0, 0.341)]
     obj.lathe("liquid", (0, 0, 0), liquid, segments=24, cap_bottom=False)
-    obj.cylinder("plastic_white", (0, 0.462, 0), (0, 0.49, 0), 0.011, segments=12)
+    obj.save()
+
+
+HOOD_WIDTH = 1.4
+HOOD_DEPTH = 0.8
+HOOD_TOP = 2.45
+SASH_BOTTOM = 0.98
+SASH_HEIGHT = 0.78
+SASH_Z = HOOD_DEPTH - 0.07
+
+
+def build_fume_hood():
+    obj = ObjWriter(OUT, "fume_hood", MATERIALS)
+    half_w = HOOD_WIDTH / 2
+    obj.box("bench_white", (-half_w, 0.0, 0.0), (half_w, 0.86, HOOD_DEPTH - 0.02))
+    obj.rect("bench_cabinet", (0, 0.43, HOOD_DEPTH - 0.0195), (1, 0, 0), UP, HOOD_WIDTH, 0.86, uv=(MODULE, 0.86))
+    for x in (-0.35, 0.35):
+        bar_handle(obj, (x, 0.76, HOOD_DEPTH - 0.0195), (1, 0, 0), (0, 0, 1))
+    obj.box("countertop", (-half_w, 0.86, 0.0), (half_w, 0.89, HOOD_DEPTH))
+
+    side = 0.07
+    for x in (-half_w, half_w - side):
+        obj.box("hood_white", (x, 0.89, 0.0), (x + side, HOOD_TOP, HOOD_DEPTH))
+    obj.box("hood_interior", (-half_w + side, 0.89, 0.0), (half_w - side, HOOD_TOP, 0.04))
+    obj.box("hood_white", (-half_w, SASH_BOTTOM + SASH_HEIGHT + 0.02, 0.0), (half_w, HOOD_TOP, HOOD_DEPTH))
+    obj.box("hood_white", (-half_w, 2.02, HOOD_DEPTH - 0.02), (half_w, 2.3, HOOD_DEPTH + 0.01), front_material="hood_label")
+    obj.box("hood_interior", (-half_w + side, 0.89, 0.04), (half_w - side, 0.91, HOOD_DEPTH - 0.1))
+    obj.box("steel", (-half_w + side + 0.02, 0.95, 0.04), (half_w - side - 0.02, 0.97, 0.08))
+    obj.box("steel", (-half_w + side + 0.02, 1.62, 0.04), (half_w - side - 0.02, 1.64, 0.08))
+
+    lathe_beaker(obj, (-0.3, 0.91, 0.35), 0.045, 0.12, ("liquid_white", 0.07))
+    lathe_beaker(obj, (-0.15, 0.91, 0.25), 0.03, 0.08)
+    obj.box("steel", (0.15, 0.91, 0.2), (0.4, 0.93, 0.45))
+    obj.cylinder("steel", (0.2, 0.93, 0.25), (0.2, 1.4, 0.25), 0.006, segments=10)
+    obj.torus("steel", (0.29, 1.22, 0.25), 0.06, 0.004)
+    body = [(0.005, 1.02), (0.03, 1.06), (0.05, 1.12), (0.05, 1.16), (0.03, 1.2), (0.01, 1.23), (0.01, 1.28)]
+    obj.lathe("glass", (0.29, 0.0, 0.25), body, segments=20, cap_bottom=False)
+    obj.cylinder("steel", (0.0, HOOD_TOP, 0.4), (0.0, 2.55, 0.4), 0.15, segments=20)
+    obj.save()
+
+
+def build_fume_hood_sash():
+    obj = ObjWriter(OUT, "fume_hood_sash", MATERIALS)
+    half_w = HOOD_WIDTH / 2 - 0.08
+    top = SASH_BOTTOM + SASH_HEIGHT
+    obj.box("glass", (-half_w, SASH_BOTTOM, SASH_Z - 0.006), (half_w, top, SASH_Z + 0.006))
+    rail = 0.03
+    obj.box("grey_metal", (-half_w, SASH_BOTTOM - rail, SASH_Z - 0.015), (half_w, SASH_BOTTOM + 0.02, SASH_Z + 0.015))
+    obj.box("grey_metal", (-half_w, top - 0.02, SASH_Z - 0.012), (half_w, top + 0.01, SASH_Z + 0.012))
+    for x in (-half_w, half_w - 0.025):
+        obj.box("grey_metal", (x, SASH_BOTTOM - rail, SASH_Z - 0.012), (x + 0.025, top + 0.01, SASH_Z + 0.012))
+    obj.cylinder("handle_grey", (-0.4, SASH_BOTTOM - 0.01, SASH_Z + 0.05), (0.4, SASH_BOTTOM - 0.01, SASH_Z + 0.05), 0.012, segments=10)
+    for x in (-0.38, 0.38):
+        obj.box("handle_grey", (x - 0.01, SASH_BOTTOM - 0.02, SASH_Z), (x + 0.01, SASH_BOTTOM, SASH_Z + 0.05))
+    obj.save()
+
+
+def build_periodic_poster():
+    obj = ObjWriter(OUT, "periodic_poster", MATERIALS)
+    width, height = 0.9, 0.6
+    obj.box("plastic_white", (-width / 2, -height, 0.0), (width / 2, 0.0, 0.004), front_material="periodic_table", facing=(0, 0, 1))
+    obj.cylinder("steel", (0.0, -0.02, -0.01), (0.0, -0.02, 0.012), 0.004, segments=8)
     obj.save()
 
 
@@ -584,6 +723,10 @@ def build_display_base():
 def build_ceiling_and_props():
     build_ceiling()
     build_flask_stand()
+    build_flask_liquid()
+    build_fume_hood()
+    build_fume_hood_sash()
+    build_periodic_poster()
     build_bench_clutter()
     build_glass_cabinet()
     build_stool()

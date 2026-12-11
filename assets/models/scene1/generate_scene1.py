@@ -74,6 +74,14 @@ MATERIALS = {
     "pc_case": "pc_case.png",
     "chair_wood": "chair_wood.png",
     "chair_frame": "chair_frame.png",
+    "whiteboard": "whiteboard.png",
+    "alu_frame": "alu_frame.png",
+    "marker_blue": "marker_blue.png",
+    "exam_paper": "exam_paper.png",
+    "paper_stack": "paper_stack.png",
+    "shelf_wood": "shelf_wood.png",
+    "book_spines": "book_spines.png",
+    "book_spines_dark": "book_spines_dark.png",
 }
 
 
@@ -300,6 +308,85 @@ def make_textures():
     write_png(OUT, "glass.png", 16, 16, lambda x, y: (205, 225, 235, 55), alpha=True)
     write_png(OUT, "dark_wall.png", 64, 64, flat((50, 55, 64), 6))
     write_png(OUT, "dark_floor.png", 64, 64, flat((40, 42, 46), 5))
+    make_prop_textures(noise, flat)
+
+
+def make_prop_textures(noise, flat):
+    marker_blue = (36, 70, 168)
+    marker_red = (186, 36, 40)
+
+    def whiteboard(x, y):
+        ghost = max(0.0, noise.fbm(x / 60 + 3, y / 30)) * 14
+        base = shade((246, 247, 246), -ghost)
+        if draw_text(FONT, "BI LAB", 30, 196, x, y, 7):
+            return marker_blue
+        if 30 <= x <= 196 and 186 <= y <= 189:
+            return marker_red
+        if draw_text(FONT, "2026", 380, 210, x, y, 5):
+            return marker_red
+        curve_y = 110 + 40 * math.sin((x - 250) / 32)
+        if 250 <= x <= 470 and abs(y - curve_y) < 2.2:
+            return marker_blue
+        if (x == 250 and 60 <= y <= 165) or (y == 70 and 250 <= x <= 470):
+            return (40, 40, 44)
+        for row in range(5):
+            line_y = 150 - row * 26
+            line_end = 200 - (row * 37) % 70
+            if 30 <= x <= line_end and abs(y - line_y) < 2 and (x // 9) % 4 != 3:
+                return (40, 40, 44) if row % 2 else marker_blue
+        return base
+
+    def exam_paper(x, y):
+        if 10 <= x <= 117 and 150 <= y <= 166:
+            if draw_text(FONT, "EXAM", 44, 153, x, y, 2):
+                return (30, 30, 34)
+            return (226, 226, 222)
+        if 10 <= x <= 117 and 140 <= y <= 141:
+            return (60, 60, 64)
+        row = (y - 10) % 8
+        line_end = 112 - ((y // 8) * 23) % 50
+        if y < 132 and row < 2 and 12 < x < line_end:
+            return (96, 98, 104)
+        return (248, 248, 245)
+
+    def paper_stack(x, y):
+        return (240, 240, 236) if y % 3 else (214, 214, 208)
+
+    def shelf_wood(x, y):
+        grain = noise.fbm(x / 80, y / 4) * 12 + math.sin(y / 4 + noise.fbm(x / 30, y / 10) * 4) * 3
+        return shade((150, 112, 74), grain)
+
+    def spines(palette, seed):
+        widths = []
+        position = 0
+        index = seed
+        while position < 256:
+            width = 12 + (index * 7) % 15
+            widths.append((position, position + width, palette[index % len(palette)], (index * 5) % 11))
+            position += width
+            index += 3
+
+        def pixel(x, y):
+            for start, end, color, inset in widths:
+                if start <= x < end:
+                    if y > 127 - inset:
+                        return (40, 32, 26)
+                    if x in (start, end - 1):
+                        return shade(color, -40)
+                    if 96 - inset <= y <= 104 - inset or 20 <= y <= 24:
+                        return shade(color, 60)
+                    return shade(color, noise.fbm(x / 6, y / 30) * 10)
+            return (40, 32, 26)
+        return pixel
+
+    write_png(OUT, "whiteboard.png", 512, 256, whiteboard)
+    write_png(OUT, "alu_frame.png", 32, 32, flat((188, 190, 194), 4))
+    write_png(OUT, "marker_blue.png", 16, 16, flat((40, 74, 170), 4))
+    write_png(OUT, "exam_paper.png", 128, 176, exam_paper)
+    write_png(OUT, "paper_stack.png", 32, 32, paper_stack)
+    write_png(OUT, "shelf_wood.png", 128, 128, shelf_wood)
+    write_png(OUT, "book_spines.png", 256, 128, spines([(150, 40, 40), (40, 80, 140), (210, 170, 60), (60, 120, 70), (220, 220, 210), (90, 50, 110)], 1))
+    write_png(OUT, "book_spines_dark.png", 256, 128, spines([(60, 40, 30), (30, 60, 90), (120, 30, 30), (200, 200, 190), (30, 90, 60)], 4))
 
 
 DOOR_WIDTH = 1.0
@@ -619,6 +706,67 @@ def build_lab_chair():
     obj.save()
 
 
+def build_whiteboard():
+    obj = ObjWriter(OUT, "whiteboard", MATERIALS)
+    half_w, half_h, depth = 1.2, 0.6, 0.025
+    obj.box("alu_frame", (-half_w, -half_h, -depth), (half_w, half_h, 0.0), front_material="whiteboard", facing=(0, 0, -1))
+    rail = 0.025
+    for y in (-half_h, half_h):
+        obj.box("alu_frame", (-half_w - rail, y - rail, -depth - 0.012), (half_w + rail, y + rail, 0.0))
+    for x in (-half_w, half_w):
+        obj.box("alu_frame", (x - rail, -half_h - rail, -depth - 0.012), (x + rail, half_h + rail, 0.0))
+    tray_y = -half_h - 0.03
+    obj.box("alu_frame", (-0.8, tray_y - 0.015, -0.1), (0.8, tray_y, 0.0))
+    obj.box("alu_frame", (-0.8, tray_y, -0.105), (0.8, tray_y + 0.02, -0.095))
+    for x, material in ((-0.5, "marker_blue"), (-0.38, "fire_red"), (-0.26, "plastic_black")):
+        obj.cylinder(material, (x, tray_y + 0.012, -0.05), (x + 0.12, tray_y + 0.012, -0.05), 0.009, segments=10)
+    obj.box("plastic_black", (0.3, tray_y, -0.08), (0.45, tray_y + 0.035, -0.03))
+    obj.box("chair_frame", (0.3, tray_y + 0.035, -0.08), (0.45, tray_y + 0.045, -0.03))
+    obj.save()
+
+
+def build_exam_papers():
+    obj = ObjWriter(OUT, "exam_papers", MATERIALS)
+    sheet = 0.0016
+    sheets = 34
+    for i in range(sheets):
+        angle = math.sin(i * 1.7) * 0.06
+        shift = (math.sin(i * 2.3) * 0.006, math.cos(i * 1.1) * 0.006)
+        right = (math.cos(angle), 0.0, -math.sin(angle))
+        flat_up = (-math.sin(angle), 0.0, -math.cos(angle))
+        center = (shift[0], sheet * (i + 0.5), shift[1])
+        front = "exam_paper" if i == sheets - 1 else "paper_stack"
+        obj.oriented_box("paper_stack", center, right, flat_up, (0.21, 0.297, sheet), front_material=front)
+    obj.box("steel", (-0.004, sheets * sheet, 0.11), (0.004, sheets * sheet + 0.004, 0.14))
+    obj.save()
+
+
+def build_bookshelf():
+    obj = ObjWriter(OUT, "bookshelf", MATERIALS)
+    width, height, depth, board = 0.9, 1.9, 0.33, 0.022
+    half_w = width / 2
+    obj.box("shelf_wood", (-half_w, 0.0, 0.0), (half_w, height, 0.01))
+    for x in (-half_w, half_w - board):
+        obj.box("shelf_wood", (x, 0.0, 0.0), (x + board, height, depth))
+    obj.box("shelf_wood", (-half_w, height - board, 0.0), (half_w, height, depth))
+    obj.box("shelf_wood", (-half_w + board, 0.0, 0.0), (half_w - board, 0.08, depth))
+    shelf_heights = (0.08, 0.5, 0.9, 1.3)
+    for y in shelf_heights[1:]:
+        obj.box("shelf_wood", (-half_w + board, y - board, 0.0), (half_w - board, y, depth - 0.01))
+    for row, y in enumerate(shelf_heights):
+        x = -half_w + board + 0.01
+        group = 0
+        while x < half_w - board - 0.08:
+            group_width = 0.14 + ((row * 3 + group) * 0.05) % 0.16
+            group_width = min(group_width, half_w - board - 0.01 - x)
+            book_height = 0.26 + ((row + group * 2) % 4) * 0.025
+            material = "book_spines" if (row + group) % 2 == 0 else "book_spines_dark"
+            obj.box("paper_stack", (x, y, 0.04), (x + group_width, y + book_height, depth - 0.03), front_material=material)
+            x += group_width + 0.01 + (0.05 if (row + group) % 3 == 2 else 0.0)
+            group += 1
+    obj.save()
+
+
 def build_room():
     obj = ObjWriter(OUT, "room", MATERIALS)
     build_floor_and_walls(obj)
@@ -692,4 +840,7 @@ if __name__ == "__main__":
     build_ceiling()
     build_lab_furniture()
     build_lab_chair()
+    build_whiteboard()
+    build_exam_papers()
+    build_bookshelf()
     print("Scene 1 written to", OUT)
