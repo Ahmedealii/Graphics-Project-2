@@ -2,6 +2,7 @@
 
 #include "core/Input.h"
 #include "interaction/InteractiveObject.h"
+#include "scene/RoomBounds.h"
 
 #include <glm/glm.hpp>
 
@@ -21,6 +22,7 @@ public:
         int activeSceneId,
         const glm::vec3& playerPosition,
         const glm::vec3& playerForward,
+        const std::vector<RoomBounds>& roomInteriors,
         const CameraFlyCallback& onCameraFly);
     void update(float deltaTime, const CameraReturnCallback& onCameraReturn);
     void resetAll();

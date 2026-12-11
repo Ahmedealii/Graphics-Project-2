@@ -23,6 +23,7 @@ bool InteractiveObject::canTrigger(int activeSceneId, const glm::vec3& playerPos
         return false;
 
     glm::vec3 toObject = config.position - playerPosition;
+    toObject.y = 0.0f;
     float distance = glm::length(toObject);
     if (distance > config.triggerDistance)
         return false;

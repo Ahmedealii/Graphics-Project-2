@@ -7,6 +7,7 @@
 #include <stb_easy_font.h>
 
 #include <algorithm>
+#include <iterator>
 #include <string>
 
 namespace
@@ -33,6 +34,34 @@ namespace
         {ViewButton::Front, GLFW_KEY_F2, "F2  Front"},
         {ViewButton::Side, GLFW_KEY_F3, "F3  Side"},
         {ViewButton::Perspective, GLFW_KEY_F4, "F4  Perspective"},
+    };
+
+    const int helpKey = GLFW_KEY_F5;
+    const char* helpButtonLabel = "F5  Keys";
+    const float helpPadding = 16.0f;
+    const float helpLineHeight = 26.0f;
+    const float helpActionColumn = 170.0f;
+    const float helpPanelWidth = 640.0f;
+
+    struct KeyBinding
+    {
+        const char* keys;
+        const char* action;
+    };
+
+    const KeyBinding allKeyBindings[] = {
+        {"W A S D", "Move"},
+        {"Arrows / Mouse", "Turn and look around"},
+        {"Left click", "Capture the mouse for looking"},
+        {"Esc", "Release the mouse / back to normal view"},
+        {"E", "Interact (close to and facing the object)"},
+        {"1 / 2", "Switch to Scene 1 / Scene 2"},
+        {"F1 / F2 / F3", "Top / Front / Side view"},
+        {"F4", "Perspective: first / third person"},
+        {"F5", "Show / hide this list"},
+        {"H", "Horror mode on / off"},
+        {"J / K / L", "Change directional / point / spot light"},
+        {"M", "Mute sound"},
     };
 
     std::vector<glm::vec2> rectangle(float left, float top, float width, float height)
@@ -93,6 +122,12 @@ std::optional<ViewButton> ViewButtons::pressedButton(const Input& input) const
     return std::nullopt;
 }
 
+void ViewButtons::handleHelpInput(const Input& input)
+{
+    if (input.wasPressed(helpKey))
+        helpVisible = !helpVisible;
+}
+
 void ViewButtons::draw(int screenWidth, int screenHeight) const
 {
     glDisable(GL_DEPTH_TEST);
@@ -104,6 +139,9 @@ void ViewButtons::draw(int screenWidth, int screenHeight) const
 
     for (int index = 0; index < 4; ++index)
         drawButton(index, allButtons[index].label, allButtons[index].button == activeButton);
+    drawButton(4, helpButtonLabel, helpVisible);
+    if (helpVisible)
+        drawHelpPanel();
 
     glDisable(GL_BLEND);
     glEnable(GL_DEPTH_TEST);
@@ -129,6 +167,30 @@ void ViewButtons::drawButton(int index, const char* label, bool isActive) const
         point += offset;
 
     drawTriangles(text, textColor);
+}
+
+void ViewButtons::drawHelpPanel() const
+{
+    const int lineCount = static_cast<int>(std::size(allKeyBindings));
+    float left = screenMargin;
+    float top = screenMargin + buttonHeight + buttonGap;
+    float height = helpPadding * 2.0f + lineCount * helpLineHeight;
+    drawTriangles(rectangle(left, top, helpPanelWidth, height), inactiveColor);
+
+    for (int line = 0; line < lineCount; ++line)
+    {
+        float lineTop = top + helpPadding + line * helpLineHeight;
+        drawText(allKeyBindings[line].keys, {left + helpPadding, lineTop});
+        drawText(allKeyBindings[line].action, {left + helpPadding + helpActionColumn, lineTop});
+    }
+}
+
+void ViewButtons::drawText(const char* text, const glm::vec2& topLeft) const
+{
+    std::vector<glm::vec2> triangles = textTriangles(text);
+    for (glm::vec2& point : triangles)
+        point += topLeft;
+    drawTriangles(triangles, textColor);
 }
 
 void ViewButtons::drawTriangles(const std::vector<glm::vec2>& corners, const glm::vec4& color) const
