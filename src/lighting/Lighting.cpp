@@ -14,7 +14,7 @@ void Lighting::handleInput(const Input& input, Audio& audio)
     }
     if (input.wasPressed(GLFW_KEY_K))
     {
-        pointMode = (pointMode + 1) % 4;
+        pointMode = (pointMode + 1) % 5;
         audio.playSound("light_key.wav");
     }
     if (input.wasPressed(GLFW_KEY_L))
@@ -34,11 +34,11 @@ void Lighting::setHorrorMode(bool enabled)
     horrorEnabled = enabled;
 }
 
-void Lighting::apply(const Shader& shader, SceneId activeScene) const
+void Lighting::apply(const Shader& shader, SceneId activeScene, const glm::vec3& cameraPos, const glm::vec3& cameraForward) const
 {
     applyDirectionalLight(shader);
     applyPointLight(shader, activeScene);
-    applySpotLight(shader, activeScene);
+    applySpotLight(shader, cameraPos, cameraForward);
 }
 
 void Lighting::applyDirectionalLight(const Shader& shader) const
@@ -116,6 +116,12 @@ void Lighting::applyPointLight(const Shader& shader, SceneId activeScene) const
         {
             intensity = 0.0f;
         }
+        else if (pointMode == 4)
+        {
+            float blend = 0.5f + 0.5f * std::sin(animationTime * 9.0f);
+            color = glm::mix(glm::vec3(1.0f, 1.0f, 1.0f), glm::vec3(1.0f, 0.92f, 0.62f), blend);
+            intensity = 1.5f * horrorFlicker();
+        }
         else
         {
             intensity = 1.15f * pulse;
@@ -132,32 +138,20 @@ void Lighting::applyPointLight(const Shader& shader, SceneId activeScene) const
     shader.setFloat("pointLight.intensity", intensity);
 }
 
-void Lighting::applySpotLight(const Shader& shader, SceneId activeScene) const
+void Lighting::applySpotLight(const Shader& shader, const glm::vec3& cameraPos, const glm::vec3& cameraForward) const
 {
-    float sweepSpeed = horrorEnabled ? 2.4f : 0.9f;
-    float sweep = std::sin(animationTime * sweepSpeed);
+    glm::vec3 position = cameraPos + glm::vec3(0.0f, -0.08f, 0.0f);
+    glm::vec3 direction = glm::length(cameraForward) > 0.0001f
+        ? glm::normalize(cameraForward)
+        : glm::vec3(1.0f, 0.0f, 0.0f);
 
-    glm::vec3 position;
-    glm::vec3 target;
-    if (activeScene == SceneId::Scene1)
-    {
-        position = glm::vec3(-4.0f, 2.6f, 0.0f);
-        target = glm::vec3(0.0f, 0.8f, sweep * 1.4f);
-    }
-    else
-    {
-        position = glm::vec3(0.0f, 2.7f, -2.5f);
-        target = glm::vec3(sweep * 2.2f, 0.9f, 3.0f);
-    }
-
-    glm::vec3 direction = glm::normalize(target - position);
     glm::vec3 color(1.0f, 0.98f, 0.92f);
     float intensity = 1.6f;
 
     if (horrorEnabled)
     {
         color = glm::vec3(1.0f, 0.18f, 0.15f);
-        intensity = 2.1f;
+        intensity = 2.1f * (0.75f + 0.25f * horrorFlicker());
     }
     else if (spotMode == 1)
     {

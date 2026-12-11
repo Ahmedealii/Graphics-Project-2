@@ -13,7 +13,7 @@ public:
     void handleInput(const Input& input, Audio& audio);
     void update(float deltaTime);
     void setHorrorMode(bool enabled);
-    void apply(const Shader& shader, SceneId activeScene) const;
+    void apply(const Shader& shader, SceneId activeScene, const glm::vec3& cameraPos, const glm::vec3& cameraForward) const;
 
 private:
     int dirMode = 0;
@@ -24,6 +24,6 @@ private:
 
     void applyDirectionalLight(const Shader& shader) const;
     void applyPointLight(const Shader& shader, SceneId activeScene) const;
-    void applySpotLight(const Shader& shader, SceneId activeScene) const;
+    void applySpotLight(const Shader& shader, const glm::vec3& cameraPos, const glm::vec3& cameraForward) const;
     float horrorFlicker() const;
 };

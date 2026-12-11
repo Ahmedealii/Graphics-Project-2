@@ -18,7 +18,8 @@ Scene2Room::Scene2Room()
       displayBase("assets/models/scene2/display_base.obj"),
       anatomyTorso("assets/models/scene2/anatomy_torso.glb"),
       centrifuge("assets/models/scene2/centrifuge.obj"),
-      medicineCabinet("assets/models/scene2/medicine_cabinet.obj")
+      medicineCabinet("assets/models/scene2/medicine_cabinet.obj"),
+      pillBottle("assets/models/scene2/pill_bottle.obj")
 {
     flaskStandTransform.position = {-3.15f, counterHeight, 1.4f};
     benchClutterTransform.position = {-3.5f, counterHeight, -1.2f};
@@ -36,6 +37,7 @@ Scene2Room::Scene2Room()
     centrifugeTransform.position = {3.15f, counterHeight, 1.6f};
     medicineCabinetTransform.position = {1.8f, 1.45f, 6.82f};
     medicineCabinetTransform.rotationDegrees.y = 180.0f;
+    pillBottleTransform.position = {-3.15f, counterHeight, -3.2f};
 }
 
 void Scene2Room::draw(const Shader& shader, bool showCeiling) const
@@ -61,6 +63,7 @@ void Scene2Room::drawPass(const Shader& shader, bool showCeiling, RenderPass pas
     anatomyTorso.draw(shader, anatomyTorsoTransform, pass);
     centrifuge.draw(shader, centrifugeTransform, pass);
     medicineCabinet.draw(shader, medicineCabinetTransform, pass);
+    pillBottle.draw(shader, pillBottleTransform, pass);
 }
 
 std::vector<RoomBounds> Scene2Room::walkableAreas() const

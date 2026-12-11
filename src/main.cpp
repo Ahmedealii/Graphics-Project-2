@@ -1,4 +1,5 @@
 #include "audio/Audio.h"
+#include "camera/CameraController.h"
 #include "core/FrameTimer.h"
 #include "core/Input.h"
 #include "core/Model.h"
@@ -8,6 +9,7 @@
 #include "horror/HorrorMode.h"
 #include "interaction/InteractionManager.h"
 #include "lighting/Lighting.h"
+#include "player/Player.h"
 #include "scene/SceneManager.h"
 #include "ui/ViewButtons.h"
 
@@ -34,13 +36,15 @@ int main()
         HorrorMode horrorMode;
         InteractionManager interactionManager;
         Lighting lighting;
+        Player player;
+        CameraController camera;
 
-        horrorMode.registerSystem([&lighting, &audio](bool enabled)
-        {
-            lighting.setHorrorMode(enabled);
-            if (enabled)
-                audio.playSound("horror_ambience.wav");
-        });
+        horrorMode.registerSystem([&lighting, &camera, &audio](bool enabled)
+            {
+                lighting.setHorrorMode(enabled);
+                camera.setHorrorMode(enabled);
+                audio.playMusic(enabled ? "horror_ambience.mp3" : "background_music.mp3");
+            });
 
         InteractiveObjectConfig monitorConfig;
         monitorConfig.sceneId = 1;
@@ -61,6 +65,25 @@ int main()
         };
         interactionManager.addObject(InteractiveObject(monitorConfig));
 
+        InteractiveObjectConfig serverRackConfig;
+        serverRackConfig.sceneId = 1;
+        serverRackConfig.position = {-4.22f, 0.95f, -2.25f};
+        serverRackConfig.triggerDistance = 3.2f;
+        serverRackConfig.viewingAngleDegrees = 50.0f;
+        serverRackConfig.cameraPosition = {-2.5f, 1.3f, -2.25f};
+        serverRackConfig.animationType = InteractionAnimationType::Custom;
+        serverRackConfig.animationDuration = 2.5f;
+        serverRackConfig.onCustomUpdate = [&sceneManager](float progress)
+        {
+            float slide = std::sin(progress * 3.14159265f);
+            sceneManager.scene1().serverRackDoorTransform.position.z = -2.25f + 0.70f * slide;
+        };
+        serverRackConfig.onCustomReset = [&sceneManager]()
+        {
+            sceneManager.scene1().serverRackDoorTransform.position.z = -2.25f;
+        };
+        interactionManager.addObject(InteractiveObject(serverRackConfig));
+
         InteractiveObjectConfig centrifugeConfig;
         centrifugeConfig.sceneId = 2;
         centrifugeConfig.position = {3.15f, 1.02f, 1.6f};
@@ -79,6 +102,25 @@ int main()
         };
         interactionManager.addObject(InteractiveObject(centrifugeConfig));
 
+        InteractiveObjectConfig pillBottleConfig;
+        pillBottleConfig.sceneId = 2;
+        pillBottleConfig.position = {-3.15f, 1.0f, -3.2f};
+        pillBottleConfig.triggerDistance = 3.2f;
+        pillBottleConfig.viewingAngleDegrees = 50.0f;
+        pillBottleConfig.cameraPosition = {-1.9f, 1.35f, -3.2f};
+        pillBottleConfig.animationType = InteractionAnimationType::Custom;
+        pillBottleConfig.animationDuration = 2.5f;
+        pillBottleConfig.onCustomUpdate = [&sceneManager](float progress)
+        {
+            float pulse = std::sin(progress * 3.14159265f);
+            sceneManager.scene2().pillBottleTransform.scale = glm::vec3(1.0f + 2.5f * pulse);
+        };
+        pillBottleConfig.onCustomReset = [&sceneManager]()
+        {
+            sceneManager.scene2().pillBottleTransform.scale = glm::vec3(1.0f);
+        };
+        interactionManager.addObject(InteractiveObject(pillBottleConfig));
+
         horrorMode.registerObject(
             [&sceneManager](float, float totalTime)
             {
@@ -96,6 +138,17 @@ int main()
         horrorMode.registerObject(
             [&sceneManager](float, float totalTime)
             {
+                sceneManager.scene1().trashBinTransform.rotationDegrees.z = 12.0f * std::sin(totalTime * 3.8f);
+                sceneManager.scene1().trashBinTransform.rotationDegrees.x = 8.0f * std::cos(totalTime * 2.9f);
+            },
+            [&sceneManager]()
+            {
+                sceneManager.scene1().trashBinTransform.rotationDegrees = glm::vec3(0.0f);
+            });
+
+        horrorMode.registerObject(
+            [&sceneManager](float, float totalTime)
+            {
                 sceneManager.scene2().medicineCabinetTransform.rotationDegrees.y = 180.0f + 4.5f * std::sin(totalTime * 28.0f);
                 sceneManager.scene2().medicineCabinetTransform.position.x = 1.8f + 0.015f * std::cos(totalTime * 35.0f);
             },
@@ -105,8 +158,16 @@ int main()
                 sceneManager.scene2().medicineCabinetTransform.position.x = 1.8f;
             });
 
-        glm::mat4 scene1View = glm::lookAt(glm::vec3(-7.3f, 1.6f, 0.0f), glm::vec3(0.0f, 1.4f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-        glm::mat4 scene2View = glm::lookAt(glm::vec3(0.0f, 1.6f, -5.5f), glm::vec3(0.0f, 1.3f, 2.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        horrorMode.registerObject(
+            [&sceneManager](float, float totalTime)
+            {
+                sceneManager.scene2().skeletonTransform.rotationDegrees.z = 6.0f * std::sin(totalTime * 2.6f);
+                sceneManager.scene2().skeletonTransform.rotationDegrees.y = 180.0f + 25.0f * std::sin(totalTime * 1.9f);
+            },
+            [&sceneManager]()
+            {
+                sceneManager.scene2().skeletonTransform.rotationDegrees = glm::vec3(0.0f, 180.0f, 0.0f);
+            });
 
         audio.playMusic("background_music.mp3");
 
@@ -118,27 +179,60 @@ int main()
             if (input.wasPressed(GLFW_KEY_M))
                 audio.toggleMute();
             if (auto pressed = viewButtons.pressedButton(input))
-                viewButtons.setActive(*pressed);
+                camera.handleViewButtonPress(*pressed, viewButtons);
+            camera.handleInput(input, viewButtons);
+
             if (sceneManager.handleInput(input, audio))
+            {
                 interactionManager.resetAll();
+                player.resetForScene(sceneManager.activeScene());
+                camera.cancelFly();
+            }
 
             horrorMode.handleInput(input, audio);
             lighting.handleInput(input, audio);
 
+            if (!camera.isFlying())
+            {
+                player.update(input, deltaTime, sceneManager.walkableAreas(), audio, camera.currentViewMode() == ViewButton::Top);
+                interactionManager.handleInput(
+                    input,
+                    static_cast<int>(sceneManager.activeScene()),
+                    player.position(),
+                    player.horizontalForward(),
+                    [&camera](const glm::vec3& camPos, const glm::vec3& targetPos, float duration)
+                    {
+                        camera.flyTo(camPos, targetPos, duration);
+                    });
+            }
+
             horrorMode.update(deltaTime, timer.totalTime());
             lighting.update(deltaTime);
-            interactionManager.update(deltaTime, nullptr);
+            camera.update(deltaTime);
+            interactionManager.update(deltaTime, [&camera]()
+            {
+                camera.returnFromFly();
+            });
 
             glClearColor(0.05f, 0.05f, 0.08f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-            glm::mat4 view = sceneManager.activeScene() == SceneId::Scene1 ? scene1View : scene2View;
+            glm::mat4 view = camera.viewMatrix(player, sceneManager.activeScene());
             glm::mat4 projection = glm::perspective(glm::radians(60.0f), window.aspectRatio(), 0.1f, 100.0f);
+            glm::mat4 invView = glm::inverse(view);
+            glm::vec3 cameraPos = glm::vec3(invView[3]);
+            glm::vec3 cameraForward = glm::normalize(-glm::vec3(invView[2]));
+
             texturedShader.use();
             texturedShader.setMat4("view", view);
             texturedShader.setMat4("projection", projection);
-            lighting.apply(texturedShader, sceneManager.activeScene());
+            texturedShader.setVec4("clipPlane", camera.roomClipPlane(sceneManager.activeScene()));
+            lighting.apply(texturedShader, sceneManager.activeScene(), cameraPos, cameraForward);
             sceneManager.draw(texturedShader, viewButtons.active() != ViewButton::Top);
+
+            texturedShader.setVec4("clipPlane", glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            if (!camera.isFirstPerson())
+                player.draw(texturedShader);
 
             viewButtons.draw(window.width(), window.height());
 

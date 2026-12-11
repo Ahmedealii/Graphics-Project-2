@@ -21,6 +21,9 @@ public:
     glm::vec3 pcMonitorEmissive{0.0f};
     Transform ceilingProjectorTransform;
     glm::vec3 ceilingProjectorEmissive{0.0f};
+    Transform serverRackTransform;
+    Transform serverRackDoorTransform;
+    Transform trashBinTransform;
 
 private:
     Model room;
@@ -29,5 +32,8 @@ private:
     Model labChair;
     Model pcMonitor;
     Model ceilingProjector;
+    Model serverRack;
+    Model serverRackDoor;
+    Model trashBin;
     Transform roomTransform;
 };

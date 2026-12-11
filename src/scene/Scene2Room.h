@@ -24,6 +24,7 @@ public:
     Transform anatomyTorsoTransform;
     Transform centrifugeTransform;
     Transform medicineCabinetTransform;
+    Transform pillBottleTransform;
 
 private:
     Model room;
@@ -38,6 +39,7 @@ private:
     Model anatomyTorso;
     Model centrifuge;
     Model medicineCabinet;
+    Model pillBottle;
     Transform roomTransform;
 
     void drawPass(const Shader& shader, bool showCeiling, RenderPass pass) const;

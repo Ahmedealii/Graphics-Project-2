@@ -46,6 +46,7 @@ uniform DirLight dirLight;
 uniform PointLight pointLight;
 uniform SpotLight spotLight;
 uniform vec3 emissiveColor;
+uniform vec4 clipPlane;
 
 out vec4 fragColor;
 
@@ -104,6 +105,8 @@ vec3 calcSpotLight(SpotLight light, vec3 norm, vec3 fragPosition, vec3 viewDir, 
 
 void main()
 {
+    if (dot(vec4(fragPos, 1.0), clipPlane) < 0.0)
+        discard;
     vec4 texSample = texture(diffuseTexture, texCoord);
     vec3 albedo = texSample.rgb;
     vec3 norm = length(normal) > 0.0001 ? normalize(normal) : vec3(0.0, 1.0, 0.0);
