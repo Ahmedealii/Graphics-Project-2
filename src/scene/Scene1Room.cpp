@@ -1,14 +1,16 @@
 #include "scene/Scene1Room.h"
 #include "core/Shader.h"
 
-namespace
-{
-    const float playerRadius = 0.35f;
+static const float playerRadius = 0.35f;
 
-    RoomBounds shrink(RoomBounds area)
-    {
-        return {area.minX + playerRadius, area.maxX - playerRadius, area.minZ + playerRadius, area.maxZ - playerRadius};
-    }
+static RoomBounds shrink(RoomBounds area)
+{
+    RoomBounds smaller;
+    smaller.minX = area.minX + playerRadius;
+    smaller.maxX = area.maxX - playerRadius;
+    smaller.minZ = area.minZ + playerRadius;
+    smaller.maxZ = area.maxZ - playerRadius;
+    return smaller;
 }
 
 Scene1Room::Scene1Room()

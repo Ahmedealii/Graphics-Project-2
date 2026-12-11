@@ -25,7 +25,7 @@ Model::Model(const std::string& relativePath)
         return;
     }
 
-    for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
+    for (unsigned int i = 0; i < scene->mNumMeshes; i++)
         meshes.push_back(createMesh(scene->mMeshes[i], scene));
 }
 
@@ -53,15 +53,18 @@ void Model::draw(const Shader& shader, const Transform& transform) const
 void Model::draw(const Shader& shader, const Transform& transform, RenderPass pass) const
 {
     shader.setMat4("model", transform.matrix());
-    for (const auto& mesh : meshes)
-        if (mesh->isTransparent() == (pass == RenderPass::Glass))
-            mesh->draw(shader);
+    bool drawingGlass = pass == RenderPass::Glass;
+    for (int i = 0; i < (int)meshes.size(); i++)
+    {
+        if (meshes[i]->isTransparent() == drawingGlass)
+            meshes[i]->draw(shader);
+    }
 }
 
 std::unique_ptr<Mesh> Model::createMesh(const aiMesh* sourceMesh, const aiScene* scene)
 {
     std::vector<Vertex> vertices(sourceMesh->mNumVertices);
-    for (unsigned int i = 0; i < sourceMesh->mNumVertices; ++i)
+    for (unsigned int i = 0; i < sourceMesh->mNumVertices; i++)
     {
         const aiVector3D& position = sourceMesh->mVertices[i];
         vertices[i].position = {position.x, position.y, position.z};
@@ -80,7 +83,7 @@ std::unique_ptr<Mesh> Model::createMesh(const aiMesh* sourceMesh, const aiScene*
     }
 
     std::vector<unsigned int> indices;
-    for (unsigned int i = 0; i < sourceMesh->mNumFaces; ++i)
+    for (unsigned int i = 0; i < sourceMesh->mNumFaces; i++)
     {
         const aiFace& face = sourceMesh->mFaces[i];
         indices.insert(indices.end(), face.mIndices, face.mIndices + face.mNumIndices);
@@ -102,17 +105,20 @@ const Texture* Model::diffuseTextureFor(const aiMaterial* material, const aiScen
     }
 
     std::string key = texturePath.C_Str();
-    auto cached = textures.find(key);
-    if (cached != textures.end())
-        return cached->second ? cached->second.get() : missingTexture.get();
+    if (textures.count(key) > 0)
+    {
+        if (textures[key] == nullptr)
+            return missingTexture.get();
+        return textures[key].get();
+    }
 
-    auto texture = loadTexture(key, scene);
-    if (!texture)
+    textures[key] = loadTexture(key, scene);
+    if (textures[key] == nullptr)
+    {
         std::cerr << "Missing texture " << key << " for model " << modelPath << " (shown in magenta)\n";
-
-    const Texture* result = texture ? texture.get() : missingTexture.get();
-    textures[key] = std::move(texture);
-    return result;
+        return missingTexture.get();
+    }
+    return textures[key].get();
 }
 
 std::unique_ptr<Texture> Model::loadTexture(const std::string& texturePath, const aiScene* scene) const
@@ -126,7 +132,8 @@ std::unique_ptr<Texture> Model::loadTexture(const std::string& texturePath, cons
 
     namespace fs = std::filesystem;
     fs::path asWritten = fs::path(folder) / texturePath;
-    if (auto texture = Texture::fromFile(asWritten.string()))
+    std::unique_ptr<Texture> texture = Texture::fromFile(asWritten.string());
+    if (texture != nullptr)
         return texture;
 
     fs::path fileNameOnly = fs::path(folder) / fs::path(texturePath).filename();

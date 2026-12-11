@@ -10,7 +10,6 @@
 
 #include <glm/glm.hpp>
 
-#include <optional>
 #include <vector>
 
 class Player
@@ -19,7 +18,7 @@ public:
     Player();
 
     void resetForScene(SceneId scene);
-    void update(const Input& input, float deltaTime, const std::vector<RoomBounds>& walkableAreas, Audio& audio, std::optional<glm::vec3> screenForward = std::nullopt);
+    void update(const Input& input, float deltaTime, const std::vector<RoomBounds>& walkableAreas, Audio& audio, bool useScreenDirection, glm::vec3 screenForward);
     void draw(const Shader& shader) const;
 
     const glm::vec3& position() const { return playerPos; }
@@ -45,6 +44,7 @@ private:
     float bumpSoundTimer = 0.0f;
 
     glm::vec3 rightVector() const;
+    float wrapAngle(float degrees) const;
     void turnBodyToward(const glm::vec3& direction, float deltaTime);
     void drawLimb(const Shader& shader, const Model& limb, float pivotY, float pivotZ, float swingDegrees) const;
 };

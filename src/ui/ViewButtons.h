@@ -4,7 +4,6 @@
 
 #include <glm/glm.hpp>
 
-#include <optional>
 #include <vector>
 
 class Input;
@@ -26,7 +25,7 @@ public:
     ViewButtons(const ViewButtons&) = delete;
     ViewButtons& operator=(const ViewButtons&) = delete;
 
-    std::optional<ViewButton> pressedButton(const Input& input) const;
+    bool pressedButton(const Input& input, ViewButton& pressed) const;
     void setActive(ViewButton button) { activeButton = button; }
     void handleHelpInput(const Input& input);
     ViewButton active() const { return activeButton; }

@@ -1,25 +1,17 @@
 #include "interaction/InteractiveObject.h"
 
-#include <algorithm>
 #include <cmath>
 
-InteractiveObject::InteractiveObject(const InteractiveObjectConfig& config)
-    : config(config)
+InteractiveObject::InteractiveObject(const InteractiveObjectConfig& objectConfig)
 {
-    baseTransform.position = config.position;
-    transform = baseTransform;
-}
-
-void InteractiveObject::setBaseTransform(const Transform& base)
-{
-    baseTransform = base;
-    if (!animating)
-        transform = baseTransform;
+    config = objectConfig;
 }
 
 bool InteractiveObject::canTrigger(int activeSceneId, const glm::vec3& playerPosition, const glm::vec3& playerForward) const
 {
-    if (animating || config.sceneId != activeSceneId)
+    if (animating)
+        return false;
+    if (config.sceneId != activeSceneId)
         return false;
 
     glm::vec3 toObject = config.position - playerPosition;
@@ -30,59 +22,43 @@ bool InteractiveObject::canTrigger(int activeSceneId, const glm::vec3& playerPos
     if (distance < 0.0001f)
         return true;
 
-    float forwardLength = glm::length(playerForward);
-    if (forwardLength < 0.0001f)
-        return false;
-
-    glm::vec3 forwardDir = playerForward / forwardLength;
-    glm::vec3 toObjectDir = toObject / distance;
-    float dot = glm::clamp(glm::dot(forwardDir, toObjectDir), -1.0f, 1.0f);
-    float angleDegrees = glm::degrees(std::acos(dot));
+    glm::vec3 forwardDirection = glm::normalize(playerForward);
+    glm::vec3 objectDirection = toObject / distance;
+    float cosine = glm::clamp(glm::dot(forwardDirection, objectDirection), -1.0f, 1.0f);
+    float angleDegrees = glm::degrees(std::acos(cosine));
     return angleDegrees <= config.viewingAngleDegrees;
 }
 
-void InteractiveObject::trigger()
+void InteractiveObject::start()
 {
     animating = true;
     elapsedTime = 0.0f;
 }
 
-void InteractiveObject::update(float deltaTime, const std::function<void()>& onFinished)
+bool InteractiveObject::update(float deltaTime)
 {
     if (!animating)
-        return;
+        return false;
 
     elapsedTime += deltaTime;
-    float duration = std::max(config.animationDuration, 0.001f);
-    float progress = std::min(elapsedTime / duration, 1.0f);
-    applyAnimation(progress);
-
-    if (elapsedTime >= duration)
+    if (elapsedTime >= config.animationDuration)
     {
-        reset();
-        if (onFinished)
-            onFinished();
+        stop();
+        return true;
     }
+    return false;
 }
 
-void InteractiveObject::reset()
+void InteractiveObject::stop()
 {
     animating = false;
     elapsedTime = 0.0f;
-    transform = baseTransform;
-    if (config.onCustomReset)
-        config.onCustomReset();
 }
 
-void InteractiveObject::applyAnimation(float progress)
+float InteractiveObject::progress() const
 {
-    float pulse = std::sin(progress * 3.14159265f);
-    if (config.animationType == InteractionAnimationType::Scale)
-        transform.scale = glm::mix(baseTransform.scale, config.targetScale, pulse);
-    else if (config.animationType == InteractionAnimationType::Move)
-        transform.position = baseTransform.position + config.moveOffset * pulse;
-    else if (config.animationType == InteractionAnimationType::Rotate)
-        transform.rotationDegrees = baseTransform.rotationDegrees + config.rotationOffset * progress;
-    else if (config.onCustomUpdate)
-        config.onCustomUpdate(progress);
+    float value = elapsedTime / config.animationDuration;
+    if (value > 1.0f)
+        value = 1.0f;
+    return value;
 }

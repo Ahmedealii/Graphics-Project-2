@@ -7,7 +7,6 @@
 
 #include <glm/glm.hpp>
 
-#include <optional>
 #include <vector>
 
 class CameraController
@@ -27,7 +26,7 @@ public:
 
     glm::mat4 viewMatrix(const Player& player, SceneId activeScene, const std::vector<RoomBounds>& walkableAreas) const;
     ViewButton currentViewMode() const { return viewMode; }
-    std::optional<glm::vec3> screenMoveForward() const;
+    bool screenMoveForward(glm::vec3& direction) const;
     glm::vec4 roomClipPlane(SceneId activeScene) const;
 
 private:

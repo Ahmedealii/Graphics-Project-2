@@ -9,7 +9,7 @@ static bool hasSeeThroughPixels(const unsigned char* pixels, int width, int heig
 {
     if (channels != 4)
         return false;
-    for (int i = 0; i < width * height; ++i)
+    for (int i = 0; i < width * height; i++)
         if (pixels[i * 4 + 3] < 250)
             return true;
     return false;
@@ -17,7 +17,11 @@ static bool hasSeeThroughPixels(const unsigned char* pixels, int width, int heig
 
 std::unique_ptr<Texture> Texture::fromPixels(const unsigned char* pixels, int width, int height, int channels)
 {
-    GLenum format = channels == 4 ? GL_RGBA : channels == 3 ? GL_RGB : GL_RED;
+    GLenum format = GL_RED;
+    if (channels == 4)
+        format = GL_RGBA;
+    else if (channels == 3)
+        format = GL_RGB;
 
     unsigned int id;
     glGenTextures(1, &id);
@@ -42,7 +46,7 @@ std::unique_ptr<Texture> Texture::fromFile(const std::string& fullPath)
     if (!pixels)
         return nullptr;
 
-    auto texture = fromPixels(pixels, width, height, channels);
+    std::unique_ptr<Texture> texture = fromPixels(pixels, width, height, channels);
     stbi_image_free(pixels);
     return texture;
 }
@@ -55,7 +59,7 @@ std::unique_ptr<Texture> Texture::fromMemory(const unsigned char* fileBytes, int
     if (!pixels)
         return nullptr;
 
-    auto texture = fromPixels(pixels, width, height, channels);
+    std::unique_ptr<Texture> texture = fromPixels(pixels, width, height, channels);
     stbi_image_free(pixels);
     return texture;
 }

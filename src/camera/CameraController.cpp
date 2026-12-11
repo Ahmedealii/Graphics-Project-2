@@ -6,47 +6,62 @@
 #include <algorithm>
 #include <cmath>
 
-namespace
+static float smoothFactor(float elapsed, float duration)
 {
-    float smoothFactor(float elapsed, float duration)
-    {
-        float t = std::clamp(elapsed / std::max(duration, 0.001f), 0.0f, 1.0f);
-        return t * t * (3.0f - 2.0f * t);
-    }
-
-    bool insideWithMargin(const std::vector<RoomBounds>& areas, const glm::vec3& point, float margin)
-    {
-        for (const RoomBounds& area : areas)
-            if (point.x >= area.minX - margin && point.x <= area.maxX + margin && point.z >= area.minZ - margin && point.z <= area.maxZ + margin)
-                return true;
-        return false;
-    }
-
-    glm::vec3 pullCameraOutOfWalls(const glm::vec3& pivot, const glm::vec3& desired, const std::vector<RoomBounds>& areas)
-    {
-        const int steps = 30;
-        const float wallMargin = 0.2f;
-        glm::vec3 lastFree = pivot;
-        for (int step = 1; step <= steps; ++step)
-        {
-            glm::vec3 point = glm::mix(pivot, desired, float(step) / steps);
-            if (!insideWithMargin(areas, point, wallMargin))
-                break;
-            lastFree = point;
-        }
-        return lastFree;
-    }
+    if (duration <= 0.0f)
+        return 1.0f;
+    float t = elapsed / duration;
+    if (t < 0.0f)
+        t = 0.0f;
+    if (t > 1.0f)
+        t = 1.0f;
+    return t * t * (3.0f - 2.0f * t);
 }
 
-std::optional<glm::vec3> CameraController::screenMoveForward() const
+static bool insideWithMargin(const std::vector<RoomBounds>& areas, const glm::vec3& point, float margin)
 {
-    if (viewMode == ViewButton::Top)
-        return glm::vec3(0.0f, 0.0f, -1.0f);
-    if (viewMode == ViewButton::Front)
-        return glm::vec3(0.0f, 0.0f, 1.0f);
-    if (viewMode == ViewButton::Side)
-        return glm::vec3(1.0f, 0.0f, 0.0f);
-    return std::nullopt;
+    for (int i = 0; i < (int)areas.size(); i++)
+    {
+        const RoomBounds& area = areas[i];
+        bool insideX = point.x >= area.minX - margin && point.x <= area.maxX + margin;
+        bool insideZ = point.z >= area.minZ - margin && point.z <= area.maxZ + margin;
+        if (insideX && insideZ)
+            return true;
+    }
+    return false;
+}
+
+static glm::vec3 pullCameraOutOfWalls(const glm::vec3& pivot, const glm::vec3& desired, const std::vector<RoomBounds>& areas)
+{
+    const int steps = 30;
+    const float wallMargin = 0.2f;
+    glm::vec3 lastFree = pivot;
+    for (int step = 1; step <= steps; step++)
+    {
+        glm::vec3 point = glm::mix(pivot, desired, (float)step / steps);
+        if (!insideWithMargin(areas, point, wallMargin))
+            break;
+        lastFree = point;
+    }
+    return lastFree;
+}
+
+bool CameraController::screenMoveForward(glm::vec3& direction) const
+{
+    switch (viewMode)
+    {
+    case ViewButton::Top:
+        direction = glm::vec3(0.0f, 0.0f, -1.0f);
+        return true;
+    case ViewButton::Front:
+        direction = glm::vec3(0.0f, 0.0f, 1.0f);
+        return true;
+    case ViewButton::Side:
+        direction = glm::vec3(1.0f, 0.0f, 0.0f);
+        return true;
+    default:
+        return false;
+    }
 }
 
 void CameraController::handleViewButtonPress(ViewButton pressed, ViewButtons& uiButtons)
@@ -138,16 +153,16 @@ glm::vec4 CameraController::roomClipPlane(SceneId activeScene) const
 
     if (viewMode == ViewButton::Front)
     {
-        return activeScene == SceneId::Scene1
-            ? glm::vec4(0.0f, 0.0f, 1.0f, 9.25f)
-            : glm::vec4(0.0f, 0.0f, 1.0f, 6.95f);
+        if (activeScene == SceneId::Scene1)
+            return glm::vec4(0.0f, 0.0f, 1.0f, 9.25f);
+        return glm::vec4(0.0f, 0.0f, 1.0f, 6.95f);
     }
 
     if (viewMode == ViewButton::Side)
     {
-        return activeScene == SceneId::Scene1
-            ? glm::vec4(1.0f, 0.0f, 0.0f, 4.95f)
-            : glm::vec4(1.0f, 0.0f, 0.0f, 3.45f);
+        if (activeScene == SceneId::Scene1)
+            return glm::vec4(1.0f, 0.0f, 0.0f, 4.95f);
+        return glm::vec4(1.0f, 0.0f, 0.0f, 3.45f);
     }
 
     return glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);

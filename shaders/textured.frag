@@ -109,7 +109,9 @@ void main()
         discard;
     vec4 texSample = texture(diffuseTexture, texCoord);
     vec3 albedo = texSample.rgb;
-    vec3 norm = length(normal) > 0.0001 ? normalize(normal) : vec3(0.0, 1.0, 0.0);
+    vec3 norm = vec3(0.0, 1.0, 0.0);
+    if (length(normal) > 0.0001)
+        norm = normalize(normal);
     vec3 viewDir = normalize(viewPos - fragPos);
 
     vec3 lighting = calcDirLight(dirLight, norm, viewDir, albedo);

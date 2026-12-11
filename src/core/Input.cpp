@@ -2,17 +2,21 @@
 
 #include <GLFW/glfw3.h>
 
-static_assert(GLFW_KEY_LAST < 349, "Input::keyCount is too small for this GLFW version");
-
-Input::Input(GLFWwindow* window)
-    : window(window)
+Input::Input(GLFWwindow* inputWindow)
 {
+    window = inputWindow;
+    for (int key = 0; key < keyCount; key++)
+    {
+        heldNow[key] = false;
+        heldLastFrame[key] = false;
+    }
 }
 
 void Input::update()
 {
-    heldLastFrame = heldNow;
-    for (int key = GLFW_KEY_SPACE; key <= GLFW_KEY_LAST; ++key)
+    for (int key = 0; key < keyCount; key++)
+        heldLastFrame[key] = heldNow[key];
+    for (int key = GLFW_KEY_SPACE; key <= GLFW_KEY_LAST; key++)
         heldNow[key] = glfwGetKey(window, key) == GLFW_PRESS;
 
     leftHeldLastFrame = leftHeldNow;
@@ -23,8 +27,13 @@ void Input::update()
     glfwGetCursorPos(window, &x, &y);
     bool focused = glfwGetWindowAttrib(window, GLFW_FOCUSED) == GLFW_TRUE;
     bool tracking = cursorCaptured && hasLastCursor && focused;
-    mouseDx = tracking ? float(x - lastCursorX) : 0.0f;
-    mouseDy = tracking ? float(y - lastCursorY) : 0.0f;
+    mouseDx = 0.0f;
+    mouseDy = 0.0f;
+    if (tracking)
+    {
+        mouseDx = (float)(x - lastCursorX);
+        mouseDy = (float)(y - lastCursorY);
+    }
     lastCursorX = x;
     lastCursorY = y;
     hasLastCursor = focused;
@@ -47,7 +56,16 @@ void Input::setCursorCaptured(bool captured)
 
     cursorCaptured = captured;
     hasLastCursor = false;
-    glfwSetInputMode(window, GLFW_CURSOR, captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
-    if (glfwRawMouseMotionSupported())
-        glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, captured ? GLFW_TRUE : GLFW_FALSE);
+    if (captured)
+    {
+        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+        if (glfwRawMouseMotionSupported())
+            glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
+    }
+    else
+    {
+        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+        if (glfwRawMouseMotionSupported())
+            glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, GLFW_FALSE);
+    }
 }

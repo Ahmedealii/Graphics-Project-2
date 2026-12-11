@@ -3,32 +3,30 @@
 #include "core/Input.h"
 #include "interaction/InteractiveObject.h"
 #include "scene/RoomBounds.h"
+#include "scene/SceneManager.h"
 
 #include <glm/glm.hpp>
 
-#include <functional>
 #include <vector>
 
 class InteractionManager
 {
 public:
-    using CameraFlyCallback = std::function<void(const glm::vec3& cameraPosition, const glm::vec3& targetPosition, float duration)>;
-    using CameraReturnCallback = std::function<void()>;
+    InteractionManager();
 
-    void addObject(const InteractiveObject& object);
-    void clear();
-
-    void handleInput(const Input& input,
+    InteractiveObject* tryTrigger(const Input& input,
         int activeSceneId,
         const glm::vec3& playerPosition,
         const glm::vec3& playerForward,
-        const std::vector<RoomBounds>& roomInteriors,
-        const CameraFlyCallback& onCameraFly);
-    void update(float deltaTime, const CameraReturnCallback& onCameraReturn);
-    void resetAll();
-
-    const std::vector<InteractiveObject>& objects() const { return items; }
+        const std::vector<RoomBounds>& roomInteriors);
+    bool update(float deltaTime, SceneManager& scenes);
+    void resetAll(SceneManager& scenes);
 
 private:
-    std::vector<InteractiveObject> items;
+    std::vector<InteractiveObject> objects;
+
+    void addObject(InteractionId id, int sceneId, glm::vec3 position, float triggerDistance, float viewingAngleDegrees, glm::vec3 cameraPosition, float duration);
+    bool isAnyAnimating() const;
+    void applyEffect(InteractionId id, float progress, SceneManager& scenes);
+    void resetEffect(InteractionId id, SceneManager& scenes);
 };

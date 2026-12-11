@@ -1,11 +1,8 @@
 #include "scene/Scene2Room.h"
 #include "core/Shader.h"
 
-namespace
-{
-    const float playerRadius = 0.35f;
-    const float counterHeight = 0.89f;
-}
+static const float playerRadius = 0.35f;
+static const float counterHeight = 0.89f;
 
 Scene2Room::Scene2Room()
     : room("assets/models/scene2/room.obj"),

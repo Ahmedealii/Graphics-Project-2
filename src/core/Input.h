@@ -1,13 +1,11 @@
 #pragma once
 
-#include <array>
-
 struct GLFWwindow;
 
 class Input
 {
 public:
-    explicit Input(GLFWwindow* window);
+    Input(GLFWwindow* window);
 
     void update();
     bool isHeld(int key) const;
@@ -19,11 +17,11 @@ public:
     float mouseDeltaY() const { return mouseDy; }
 
 private:
-    static constexpr int keyCount = 349;
+    static const int keyCount = 349;
 
     GLFWwindow* window;
-    std::array<bool, keyCount> heldNow{};
-    std::array<bool, keyCount> heldLastFrame{};
+    bool heldNow[keyCount];
+    bool heldLastFrame[keyCount];
 
     bool leftHeldNow = false;
     bool leftHeldLastFrame = false;

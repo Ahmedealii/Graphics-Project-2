@@ -87,9 +87,9 @@ void Lighting::applyDirectionalLight(const Shader& shader) const
 
 void Lighting::applyPointLight(const Shader& shader, SceneId activeScene) const
 {
-    glm::vec3 position = activeScene == SceneId::Scene1
-        ? glm::vec3(-1.5f, 2.5f, -0.8f)
-        : glm::vec3(0.0f, 2.7f, 0.5f);
+    glm::vec3 position(0.0f, 2.7f, 0.5f);
+    if (activeScene == SceneId::Scene1)
+        position = glm::vec3(-1.5f, 2.5f, -0.8f);
 
     glm::vec3 color(1.0f, 0.95f, 0.85f);
     float intensity = 1.15f;
@@ -141,9 +141,9 @@ void Lighting::applyPointLight(const Shader& shader, SceneId activeScene) const
 void Lighting::applySpotLight(const Shader& shader, const glm::vec3& cameraPos, const glm::vec3& cameraForward) const
 {
     glm::vec3 position = cameraPos + glm::vec3(0.0f, -0.08f, 0.0f);
-    glm::vec3 direction = glm::length(cameraForward) > 0.0001f
-        ? glm::normalize(cameraForward)
-        : glm::vec3(1.0f, 0.0f, 0.0f);
+    glm::vec3 direction(1.0f, 0.0f, 0.0f);
+    if (glm::length(cameraForward) > 0.0001f)
+        direction = glm::normalize(cameraForward);
 
     glm::vec3 color(1.0f, 0.98f, 0.92f);
     float intensity = 1.6f;
