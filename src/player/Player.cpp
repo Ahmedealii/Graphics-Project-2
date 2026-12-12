@@ -7,11 +7,11 @@
 #include <cmath>
 
 Player::Player()
-    : torsoModel("assets/models/player/student_torso.obj"),
-    leftLegModel("assets/models/player/student_left_leg.obj"),
-    rightLegModel("assets/models/player/student_right_leg.obj"),
-    leftArmModel("assets/models/player/student_left_arm.obj"),
-    rightArmModel("assets/models/player/student_right_arm.obj")
+    : torsoModel("assets/models/player/man_torso.glb"),
+      leftLegModel("assets/models/player/man_left_leg.glb"),
+      rightLegModel("assets/models/player/man_right_leg.glb"),
+      leftArmModel("assets/models/player/man_left_arm.glb"),
+      rightArmModel("assets/models/player/man_right_arm.glb")
 {
     resetForScene(SceneId::Scene1);
 }
@@ -150,24 +150,28 @@ void Player::update(const Input& input, float deltaTime, const std::vector<RoomB
 
 void Player::draw(const Shader& shader) const
 {
+    float bob = std::abs(std::sin(walkPhase)) * 0.03f * walkBlend;
+
     Transform torsoTransform;
-    torsoTransform.position = playerPos;
-    torsoTransform.rotationDegrees.y = -yawDegrees;
+    torsoTransform.position = playerPos + glm::vec3(0.0f, bob, 0.0f);
+    torsoTransform.rotationDegrees.y = -yawDegrees + 90.0f;
+    torsoTransform.scale = glm::vec3(0.01f);
     torsoModel.draw(shader, torsoTransform, RenderPass::Solid);
 
-    float swing = std::sin(walkPhase) * 32.0f * walkBlend;
-    drawLimb(shader, leftLegModel, 0.85f, -0.085f, swing);
-    drawLimb(shader, rightLegModel, 0.85f, 0.085f, -swing);
-    drawLimb(shader, leftArmModel, 1.40f, -0.22f, -swing * 0.85f);
-    drawLimb(shader, rightArmModel, 1.40f, 0.22f, swing * 0.85f);
+    float swing = std::sin(walkPhase) * 30.0f * walkBlend;
+    drawLimb(shader, leftLegModel, -0.09f, 0.82f + bob, -swing);
+    drawLimb(shader, rightLegModel, 0.09f, 0.82f + bob, swing);
+    drawLimb(shader, leftArmModel, -0.21f, 1.40f + bob, swing * 0.85f);
+    drawLimb(shader, rightArmModel, 0.21f, 1.40f + bob, -swing * 0.85f);
 }
 
-void Player::drawLimb(const Shader& shader, const Model& limb, float pivotY, float pivotZ, float swingDegrees) const
+void Player::drawLimb(const Shader& shader, const Model& limb, float pivotX, float pivotY, float swingDegrees) const
 {
     Transform transform;
-    transform.position = playerPos + glm::vec3(0.0f, pivotY, 0.0f) + rightVector() * pivotZ;
-    transform.rotationDegrees.y = -yawDegrees;
-    transform.rotationDegrees.z = swingDegrees;
+    transform.position = playerPos + glm::vec3(0.0f, pivotY, 0.0f) - rightVector() * pivotX;
+    transform.rotationDegrees.y = -yawDegrees + 90.0f;
+    transform.rotationDegrees.x = swingDegrees;
+    transform.scale = glm::vec3(0.01f);
     limb.draw(shader, transform, RenderPass::Solid);
 }
 

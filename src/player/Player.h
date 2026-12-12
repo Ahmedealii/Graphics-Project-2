@@ -46,5 +46,5 @@ private:
     glm::vec3 rightVector() const;
     float wrapAngle(float degrees) const;
     void turnBodyToward(const glm::vec3& direction, float deltaTime);
-    void drawLimb(const Shader& shader, const Model& limb, float pivotY, float pivotZ, float swingDegrees) const;
+    void drawLimb(const Shader& shader, const Model& limb, float pivotX, float pivotY, float swingDegrees) const;
 };
