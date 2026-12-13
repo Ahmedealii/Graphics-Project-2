@@ -1,0 +1,12 @@
+newmtl shelf_wood
+map_Kd shelf_wood.png
+
+newmtl book_spines
+map_Kd book_spines.png
+
+newmtl paper_stack
+map_Kd paper_stack.png
+
+newmtl book_spines_dark
+map_Kd book_spines_dark.png
+

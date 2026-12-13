@@ -1,0 +1,6 @@
+newmtl k_hoodie
+map_Kd k_hoodie.png
+
+newmtl k_skin
+map_Kd k_skin.png
+

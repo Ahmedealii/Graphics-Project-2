@@ -1,0 +1,15 @@
+newmtl k_hoodie
+map_Kd k_hoodie.png
+
+newmtl k_backpack
+map_Kd k_backpack.png
+
+newmtl k_skin
+map_Kd k_skin.png
+
+newmtl k_face
+map_Kd k_face.png
+
+newmtl k_hair
+map_Kd k_hair.png
+

@@ -1,0 +1,6 @@
+newmtl mina_monitor_bezel
+map_Kd mina_monitor_bezel.png
+
+newmtl mina_monitor_screen
+map_Kd mina_monitor_screen.png
+

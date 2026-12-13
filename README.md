@@ -42,11 +42,13 @@ Add a key here before you use it in code.
 | --- | --- | --- |
 | W / A / S / D | Move | Kirolos |
 | Arrow keys | Turn (look left/right/up/down) | Kirolos |
+| Mouse / left click | Look around / capture the mouse again after Esc | Kirolos |
 | E | Interact (only in range and facing the object) | Youssef |
 | 1 / 2 | Switch to Scene 1 / Scene 2 | Youssef |
 | F1 / F2 / F3 | Top / Front / Side view button | Ahmed (button), Kirolos (camera) |
 | F4 | Perspective button: first-person ↔ third-person | Ahmed (button), Kirolos (camera) |
-| Esc | Back to normal view from Top/Front/Side | Kirolos |
+| Esc | Back to normal view from Top/Front/Side; releases the mouse in Perspective | Kirolos |
+| F5 | Show / hide the keybinds list | Ahmed |
 | H | Horror mode on/off | Youssef |
 | J / K / L | Change directional / point / spot light | Mina |
 | M | Mute sound | Ahmed |

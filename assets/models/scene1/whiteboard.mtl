@@ -1,0 +1,18 @@
+newmtl whiteboard
+map_Kd whiteboard.png
+
+newmtl alu_frame
+map_Kd alu_frame.png
+
+newmtl marker_blue
+map_Kd marker_blue.png
+
+newmtl fire_red
+map_Kd fire_red.png
+
+newmtl plastic_black
+map_Kd plastic_black.png
+
+newmtl chair_frame
+map_Kd chair_frame.png
+

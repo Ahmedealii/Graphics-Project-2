@@ -1,0 +1,6 @@
+newmtl mina_med_frame
+map_Kd mina_med_frame.png
+
+newmtl mina_med_door
+map_Kd mina_med_door.png
+

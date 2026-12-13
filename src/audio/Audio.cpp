@@ -66,5 +66,10 @@ void Audio::toggleMute()
 {
     muted = !muted;
     if (engineReady)
-        ma_engine_set_volume(engine.get(), muted ? 0.0f : 1.0f);
+    {
+        if (muted)
+            ma_engine_set_volume(engine.get(), 0.0f);
+        else
+            ma_engine_set_volume(engine.get(), 1.0f);
+    }
 }

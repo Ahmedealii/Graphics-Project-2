@@ -1,0 +1,6 @@
+newmtl k_bin_body
+map_Kd k_bin_body.png
+
+newmtl k_bin_rim
+map_Kd k_bin_rim.png
+

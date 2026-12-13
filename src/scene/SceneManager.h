@@ -23,6 +23,7 @@ public:
 
     void draw(const Shader& shader, bool showCeiling = true) const;
     std::vector<RoomBounds> walkableAreas() const;
+    std::vector<RoomBounds> roomInteriors() const;
     SceneId activeScene() const { return currentScene; }
 
     Scene1Room& scene1() { return scene1Room; }

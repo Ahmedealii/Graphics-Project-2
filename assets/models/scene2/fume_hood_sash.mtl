@@ -1,0 +1,9 @@
+newmtl glass
+map_Kd glass.png
+
+newmtl grey_metal
+map_Kd grey_metal.png
+
+newmtl handle_grey
+map_Kd handle_grey.png
+

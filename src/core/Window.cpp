@@ -72,5 +72,7 @@ int Window::height() const
 float Window::aspectRatio() const
 {
     int h = height();
-    return h > 0 ? static_cast<float>(width()) / h : 1.0f;
+    if (h <= 0)
+        return 1.0f;
+    return (float)width() / h;
 }

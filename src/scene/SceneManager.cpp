@@ -35,3 +35,10 @@ std::vector<RoomBounds> SceneManager::walkableAreas() const
         return scene1Room.walkableAreas();
     return scene2Room.walkableAreas();
 }
+
+std::vector<RoomBounds> SceneManager::roomInteriors() const
+{
+    if (currentScene == SceneId::Scene1)
+        return scene1Room.roomInteriors();
+    return scene2Room.roomInteriors();
+}

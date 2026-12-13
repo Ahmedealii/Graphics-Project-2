@@ -1,12 +1,13 @@
 #include "audio/Audio.h"
+#include "camera/CameraController.h"
 #include "core/FrameTimer.h"
 #include "core/Input.h"
-#include "core/Model.h"
 #include "core/Shader.h"
-#include "core/Transform.h"
 #include "core/Window.h"
 #include "horror/HorrorMode.h"
 #include "interaction/InteractionManager.h"
+#include "lighting/Lighting.h"
+#include "player/Player.h"
 #include "scene/SceneManager.h"
 #include "ui/ViewButtons.h"
 
@@ -31,11 +32,12 @@ int main()
         SceneManager sceneManager;
         HorrorMode horrorMode;
         InteractionManager interactionManager;
+        Lighting lighting;
+        Player player;
+        CameraController camera;
 
-        glm::mat4 scene1View = glm::lookAt(glm::vec3(-7.3f, 1.6f, 0.0f), glm::vec3(0.0f, 1.4f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-        glm::mat4 scene2View = glm::lookAt(glm::vec3(0.0f, 1.6f, -5.5f), glm::vec3(0.0f, 1.3f, 2.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-
-        audio.playMusic("background_music.mp3");
+        audio.playMusic("background_music.wav");
+        bool mouseLook = true;
 
         while (!window.shouldClose())
         {
@@ -44,24 +46,86 @@ int main()
 
             if (input.wasPressed(GLFW_KEY_M))
                 audio.toggleMute();
-            if (auto pressed = viewButtons.pressedButton(input))
-                viewButtons.setActive(*pressed);
-            if (sceneManager.handleInput(input, audio))
-                interactionManager.resetAll();
+            if (input.wasPressed(GLFW_KEY_ESCAPE) && camera.currentViewMode() == ViewButton::Perspective)
+                mouseLook = false;
+            if (input.wasLeftClicked())
+                mouseLook = true;
 
-            horrorMode.handleInput(input, audio);
-            horrorMode.update(deltaTime, timer.totalTime());
-            interactionManager.update(deltaTime, nullptr);
+            ViewButton pressedButton;
+            if (viewButtons.pressedButton(input, pressedButton))
+                camera.handleViewButtonPress(pressedButton, viewButtons);
+            viewButtons.handleHelpInput(input);
+            camera.handleInput(input, viewButtons);
+            input.setCursorCaptured(mouseLook && camera.currentViewMode() == ViewButton::Perspective);
+
+            if (sceneManager.handleInput(input, audio))
+            {
+                interactionManager.resetAll(sceneManager);
+                player.resetForScene(sceneManager.activeScene());
+                camera.cancelFly();
+            }
+
+            if (horrorMode.handleInput(input, sceneManager))
+            {
+                bool horrorOn = horrorMode.isEnabled();
+                audio.playSound("horror_toggle.wav");
+                lighting.setHorrorMode(horrorOn);
+                camera.setHorrorMode(horrorOn);
+                if (horrorOn)
+                    audio.playMusic("horror_ambience.mp3");
+                else
+                    audio.playMusic("background_music.wav");
+            }
+
+            lighting.handleInput(input, audio);
+
+            if (!camera.isFlying())
+            {
+                glm::vec3 screenForward;
+                bool useScreenDirection = camera.screenMoveForward(screenForward);
+                player.update(input, deltaTime, sceneManager.walkableAreas(), audio, useScreenDirection, screenForward);
+
+                InteractiveObject* triggered = interactionManager.tryTrigger(
+                    input,
+                    (int)sceneManager.activeScene(),
+                    player.position(),
+                    player.horizontalForward(),
+                    sceneManager.roomInteriors());
+                if (triggered != nullptr)
+                {
+                    audio.playSound("interaction.wav");
+                    camera.flyTo(triggered->cameraPosition(), triggered->position(), triggered->animationDuration());
+                }
+            }
+
+            horrorMode.update(deltaTime, timer.totalTime(), sceneManager);
+            lighting.update(deltaTime);
+            camera.update(deltaTime);
+            if (interactionManager.update(deltaTime, sceneManager))
+                camera.returnFromFly();
 
             glClearColor(0.05f, 0.05f, 0.08f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-            glm::mat4 view = sceneManager.activeScene() == SceneId::Scene1 ? scene1View : scene2View;
+            glm::mat4 view = camera.viewMatrix(player, sceneManager.activeScene(), sceneManager.walkableAreas());
             glm::mat4 projection = glm::perspective(glm::radians(60.0f), window.aspectRatio(), 0.1f, 100.0f);
+            glm::mat4 inverseView = glm::inverse(view);
+            glm::vec3 cameraPosition = glm::vec3(inverseView[3]);
+            glm::vec3 cameraForward = glm::normalize(-glm::vec3(inverseView[2]));
+
             texturedShader.use();
             texturedShader.setMat4("view", view);
             texturedShader.setMat4("projection", projection);
-            sceneManager.draw(texturedShader, viewButtons.active() != ViewButton::Top);
+            texturedShader.setVec4("clipPlane", camera.roomClipPlane(sceneManager.activeScene()));
+            lighting.apply(texturedShader, sceneManager.activeScene(), cameraPosition, cameraForward);
+
+            bool showCeiling = camera.currentViewMode() == ViewButton::Perspective || camera.isFlying();
+            sceneManager.draw(texturedShader, showCeiling);
+
+            texturedShader.setVec4("clipPlane", glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            bool cameraInsideHead = glm::distance(cameraPosition, player.eyePosition()) < 0.6f;
+            if (!camera.isFirstPerson() && !cameraInsideHead)
+                player.draw(texturedShader);
 
             viewButtons.draw(window.width(), window.height());
 

@@ -1,35 +1,27 @@
 #pragma once
 
-#include "audio/Audio.h"
 #include "core/Input.h"
-
-#include <functional>
-#include <vector>
+#include "scene/SceneManager.h"
 
 class HorrorMode
 {
 public:
-    using SystemToggleCallback = std::function<void(bool enabled)>;
-    using ObjectUpdateCallback = std::function<void(float deltaTime, float totalTime)>;
-    using ObjectResetCallback = std::function<void()>;
-
-    void registerSystem(const SystemToggleCallback& onToggle);
-    void registerObject(const ObjectUpdateCallback& onUpdate, const ObjectResetCallback& onReset = nullptr);
-
-    void handleInput(const Input& input, Audio& audio);
-    void toggle(Audio& audio);
-    void update(float deltaTime, float totalTime);
+    bool handleInput(const Input& input, SceneManager& scenes);
+    void update(float deltaTime, float totalTime, SceneManager& scenes);
+    void resetObjects(SceneManager& scenes);
 
     bool isEnabled() const { return enabled; }
 
 private:
-    struct RegisteredObject
-    {
-        ObjectUpdateCallback onUpdate;
-        ObjectResetCallback onReset;
-    };
-
     bool enabled = false;
-    std::vector<SystemToggleCallback> systemCallbacks;
-    std::vector<RegisteredObject> objectCallbacks;
+    float posterTimer = 0.0f;
+
+    void swingProjector(float time, SceneManager& scenes);
+    void wobbleTrashBin(float time, SceneManager& scenes);
+    void shakeWhiteboard(float time, SceneManager& scenes);
+    void rattleBookshelf(float time, SceneManager& scenes);
+    void rattleMedicineCabinet(float time, SceneManager& scenes);
+    void swaySkeleton(float time, SceneManager& scenes);
+    void slideStool(float time, SceneManager& scenes);
+    void dropPoster(float deltaTime, SceneManager& scenes);
 };

@@ -1,0 +1,6 @@
+newmtl k_rack_front
+map_Kd k_rack_front.png
+
+newmtl k_rack_frame
+map_Kd k_rack_frame.png
+

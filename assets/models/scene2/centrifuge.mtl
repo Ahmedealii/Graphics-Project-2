@@ -1,0 +1,9 @@
+newmtl mina_centrifuge_panel
+map_Kd mina_centrifuge_panel.png
+
+newmtl mina_centrifuge_body
+map_Kd mina_centrifuge_body.png
+
+newmtl mina_centrifuge_lid
+map_Kd mina_centrifuge_lid.png
+
